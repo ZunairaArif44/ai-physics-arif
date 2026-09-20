@@ -1,1 +1,2 @@
 # ai-physics-arif
+.env
