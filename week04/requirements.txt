@@ -1,0 +1,14 @@
+# Python >= 3.12 (numpy 2.5 and pandas 3.0 require it); macOS 14+ for the torch wheels on Apple silicon
+arxiv==4.0.1
+sentence-transformers==6.1.0
+transformers==5.18.0
+huggingface-hub==1.33.0
+tokenizers==0.23.2
+torch==2.14.1
+faiss-cpu==1.15.1
+numpy==2.5.3
+pandas==3.0.5
+anthropic==1.11.0
+python-dotenv==1.2.3
+jupyterlab==4.6.4
+ipykernel==7.4.0

@@ -1,0 +1,81 @@
+{
+  "model": "claude-sonnet-5-5",
+  "settings": {
+    "model": "claude-sonnet-5-5",
+    "max_answer_tokens": 8000,
+    "retry_max_tokens": 16000
+  },
+  "generated_at": "2026-10-05T23:24:55.402332+00:00",
+  "answers": {
+    "Q1": {
+      "question": "In the Goloskokov-Kroll handbag approach to light vector-meson electroproduction, how is the partonic subprocess calculated, and how are the generalized parton distributions constructed?",
+      "retrieved_ids": [
+        "1009.2356",
+        "hep-ph/0507261",
+        "0806.2536"
+      ],
+      "baseline": "**Partonic subprocess.** The amplitude factorizes into GPDs, a hard partonic subprocess and the meson distribution amplitude. The subprocess is calculated in a \"modified perturbative approach\" (Botts–Sterman style). Quark transverse momenta in the meson are retained, which regularizes end-point singularities, and gluon radiation is included as Sudakov suppression factors. The meson is described by a light-cone wave function with a Gaussian k_T dependence, multiplied by a DA with Gegenbauer expansion (a₁, a₂). The leading-twist γ*_L → V_L amplitudes involve quark and gluon (LO, αs) subprocesses. Transverse γ*_T → V_T amplitudes are included through twist-3 meson wave functions (the q q̄ helicity-flip structure), which require the transversity GPD H_T. I'm fairly but not fully certain of the exact twist-3 treatment details, for instance its Wandzura–Wilczek-type simplifications.\n\n**GPD construction.** The GPDs are built from double distributions (Mueller–Radyushkin), with a weight function in the profile form with n = 1 for valence quarks and n = 2 for sea quarks and gluons. The zero-skewness input is H(x, ξ=0, t) = parton distribution(x) × exp[t(b_i − α′_i ln x)]. The forward PDFs come from global analyses such as CTEQ6 or CT10. The Regge-like t-dependence has parameters fitted to data. E and H_T are modeled similarly, with valence E constrained by nucleon Pauli form factors, and H_T from transversity-type inputs. I'm unsure of the precise parameter values and the treatment of the sea-quark E and D-term in each paper.",
+      "baseline_stop_reason": "end_turn",
+      "baseline_max_tokens": 8000,
+      "rag": "In the Goloskokov-Kroll handbag approach, the partonic subprocesses (meson electroproduction off quarks or gluons) are calculated within the modified perturbative approach, in which quark transverse momenta are retained [1][3]. For small Bjorken-x, the dominant subprocess is electroproduction off gluons, also treated in this modified perturbative approach [2]. The GPDs, which are the soft hadronic matrix elements, are constructed from their forward limits (the ordinary parton distributions) using double distributions [1][3]. Constraints from parton distributions and sum rules are taken into account [1]. The abstracts do not give further details, such as the specific double-distribution profile functions or how the transverse-momentum and Sudakov-type factors are implemented, so I can't say more from them.",
+      "rag_stop_reason": "end_turn",
+      "rag_max_tokens": 8000
+    },
+    "Q2": {
+      "question": "Why are twist-3 corrections from the transversity GPDs small in neutrino-induced pion production, whereas they are important in pion electroproduction?",
+      "retrieved_ids": [
+        "1401.1547",
+        "1401.6564",
+        "1307.0456"
+      ],
+      "baseline": "I'm not certain of the detailed mechanism, so this is my best understanding.\n\nIn electroproduction, the leading-twist transverse cross section is power suppressed. The chiral-odd transversity GPDs (H_T, Ē_T) couple to the chiral-odd twist-3 pion distribution amplitude, which is enhanced by the chiral condensate scale μ_π = m_π²/(m_u+m_d) ≈ 2 GeV. This gives a sizeable transverse contribution that can compete with or even dominate the leading-twist longitudinal one at accessible Q².\n\nIn neutrino production the W couples through a V−A current. As I understand it, the vector and axial pieces, together with the two hard-scattering diagrams, combine so that the chiral-odd twist-3 term largely cancels or is suppressed. The leading-twist chiral-even amplitude, including the axial and pion-pole contributions, is then not overtaken by the twist-3 term. I have not verified the exact sign structure, so please check the original calculations (e.g. Kopeliovich–Schmidt–Siddikov).",
+      "baseline_stop_reason": "end_turn",
+      "baseline_max_tokens": 8000,
+      "rag": "According to the abstracts, the twist-3 corrections from the chiral-odd transversity GPD are small in neutrino-induced pion production because the leading-twist amplitude is large. This is due to the large contribution of the unpolarized GPDs H and E to that amplitude [1][2]. The twist-3 term is therefore a small correction to an already enhanced twist-2 amplitude. In pion electroproduction the abstracts say the twist-3 corrections are not small, which is a contrast they draw explicitly [1][2]. They do not spell out the mechanism for electroproduction. The usual explanation, which the abstracts do not state, is that the leading-twist amplitude there is suppressed, so the twist-3 transversity term becomes comparatively important. I am not certain of that point from these abstracts alone. The abstracts also do not give the detailed flavor or helicity structure behind the enhancement of H and E in the neutrino case. The practical upshot is that twist-3 effects should have little impact on the analysis of pion and kaon production in MINERvA [1][2].",
+      "rag_stop_reason": "end_turn",
+      "rag_max_tokens": 8000
+    },
+    "Q3": {
+      "question": "What effect do next-to-next-to-leading-order (two-loop) QCD corrections have on exclusive pion processes such as deeply virtual pion production and the pion-induced exclusive Drell-Yan process?",
+      "retrieved_ids": [
+        "2607.15214",
+        "2604.28164",
+        "1605.00364"
+      ],
+      "baseline": "I can't quote the numbers reliably, so this is the qualitative picture as I remember it. For these processes, which involve the pion distribution amplitude and GPDs, the NLO corrections are already large. The two-loop (NNLO) corrections are also sizeable at the moderate hard scales reachable in current and planned experiments (JLab, COMPASS/AMBER, J-PARC). They do not simply stay small, so the perturbative series converges only slowly. Including them somewhat reduces the renormalization and factorization scale dependence, but the improvement is not dramatic. I'm not certain about the exact size of the effect, which depends on the kinematics, the choice of scale, and the input GPD and distribution amplitude models, so please check the specific NNLO papers before quoting figures.",
+      "baseline_stop_reason": "end_turn",
+      "baseline_max_tokens": 8000,
+      "rag": "The abstracts report that NNLO (two-loop) QCD corrections are substantial and positive in both processes.\n\n- **Deeply virtual pion production (DVπP):** For γ*_L p → π⁺n and γ*_L p → π⁰p, the two-loop corrections are positive and substantial. Including them considerably improves the agreement between the perturbative QCD prediction and the available JLab data [2]. The same work also studies how the two-loop corrections affect transverse single-spin asymmetries in benchmark kinematics at JLab, EIC and EicC [2]. The abstract does not give the size of that effect.\n\n- **Pion (kaon)-induced exclusive Drell-Yan:** For π⁻p → γ*(→l⁺l⁻)n and K⁻p → γ*(→l⁺l⁻)Λ, the NNLO corrections are also found to be substantial and positive. The authors therefore say that including them is imperative for reliable predictions to compare with future J-PARC experiments [1].\n\nBoth calculations are done at leading twist in the generalized Bjorken limit, Q² ≫ |t|, Λ²_QCD, within collinear GPD factorization [1][2]. The abstracts give no numerical sizes for the corrections, so I can't quantify them. The earlier J-PARC feasibility paper [3] does not discuss NNLO corrections.",
+      "rag_stop_reason": "end_turn",
+      "rag_max_tokens": 8000
+    },
+    "Q4": {
+      "question": "Which kind of generalized parton distributions can be accessed by photoproducing a photon together with a rho meson at large invariant mass, and why does the polarization of the rho matter?",
+      "retrieved_ids": [
+        "0706.2587",
+        "1302.7308",
+        "1602.01774"
+      ],
+      "baseline": "Photoproducing a γρ pair at large invariant mass, γ N → γ ρ N′, gives access to both kinds of quark GPDs, depending on the rho polarization. This is from my recollection of the collinear-factorization analyses (Pire, Szymanowski and collaborators), so please check the details.\n\nThe hard part of the process conserves quark chirality, since it involves only vector couplings of the photons and gluons. A chiral-even GPD (H, E, H̃, Ẽ) therefore has to pair with a chiral-even meson distribution amplitude, which is the twist-2 DA of the longitudinally polarized ρ_L. A chiral-odd (transversity) GPD (H_T, E_T, H̃_T, Ẽ_T) has to pair with the chiral-odd twist-2 DA of the transversely polarized ρ_T.\n\nPhotoproducing a γρ_T pair thus offers a rare channel to the poorly known transversity GPDs, which decouple from most other processes such as DVCS and light vector meson electroproduction at leading twist. The relative size of the ρ_L and ρ_T cross sections and the interference between the two channels are not something I can quote reliably.",
+      "baseline_stop_reason": "end_turn",
+      "baseline_max_tokens": 8000,
+      "rag": "Photoproducing a photon and a transversely polarized ρ meson at large invariant mass gives access to chiral-odd (transversity) GPDs [3]. The process is a natural extension of collinear QCD factorization, as used for deeply virtual Compton scattering and deeply virtual meson production. The wide-angle Compton scattering subprocess on a meson factorizes from the GPD [3].\n\nThe polarization matters because the cross section for a transversely polarized ρ is the one that is sensitive to the chiral-odd GPDs. The abstract states this directly [3]. The abstract does not spell out the underlying mechanism. As general background, which the abstracts do not cover, the transversely polarized ρ is chiral-odd and so couples to chiral-odd GPDs. By contrast, the longitudinally polarized vector meson electroproduction in [1] involves chiral-even GPDs. Those are the quark and gluon GPDs built from PDFs via double distributions in [1].\n\nThe calculation in [3] is at dominant twist and leading order in α_s. The authors conclude that the process may be measurable in near-future JLab experiments.",
+      "rag_stop_reason": "end_turn",
+      "rag_max_tokens": 8000
+    },
+    "Q5": {
+      "question": "Can Compton form factors be extracted unambiguously from deeply virtual Compton scattering measurements on an unpolarized proton target alone?",
+      "retrieved_ids": [
+        "1512.09014",
+        "1210.6975",
+        "1302.7308"
+      ],
+      "baseline": "No, not in general. DVCS on an unpolarized proton target involves eight real CFF components, namely the real and imaginary parts of H, E, H̃ and Ẽ. Measurements with a polarized beam and an unpolarized target give only a limited set of azimuthal harmonics, and these depend on bilinear combinations of the CFFs through the interference with Bethe-Heitler and the DVCS² term. Several CFFs therefore enter each observable simultaneously. Without transversely or longitudinally polarized targets, the system is under-constrained, and the extraction is only unambiguous if you assume something extra.\n\nIn practice, H dominates the unpolarized-target observables, particularly at small |t|. Fits therefore usually constrain Im H and Re H well, while E, H̃ and Ẽ are poorly determined or fixed by model assumptions. Typical assumptions are dominance of a subset of CFFs, twist-2 only, neglect of the DVCS² term, or a model-dependent parametrization. Some separation is possible with a wide kinematic range, with beam-charge asymmetries from e⁺ and e⁻ beams, and with Rosenbluth-like separation in beam energy. Even then, the extracted values remain model- and assumption-dependent, and I am not certain how much these extra measurements fully close the gap. A complete, model-independent extraction requires longitudinally and transversely polarized targets, and ideally neutron data for flavor separation.",
+      "baseline_stop_reason": "end_turn",
+      "baseline_max_tokens": 8000,
+      "rag": "No. According to [1], Compton form factors (CFFs) cannot be unambiguously extracted from photon electroproduction measurements off an unpolarized proton alone. The authors illustrate this explicitly and argue that it is more reliable to interpret such data in terms of certain CFF combinations. They also caution that some care is still needed when estimating the propagated error of those combinations [1]. The abstract does not say which combinations are best or which additional observables (e.g., polarized targets) would remove the ambiguity. [3] is consistent with this in spirit, since it discusses mapping various asymmetries into the space of CFFs, but it does not address this specific question.",
+      "rag_stop_reason": "end_turn",
+      "rag_max_tokens": 8000
+    }
+  }
+}

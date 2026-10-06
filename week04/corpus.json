@@ -1,0 +1,457 @@
+[
+  {
+    "id": "hep-ph/0512247",
+    "title": "Renormalization Scale-Fixing for Complex Scattering Amplitudes",
+    "authors": [
+      "Stanley J. Brodsky",
+      "Felipe J. Llanes-Estrada"
+    ],
+    "abstract": "We show how to fix the renormalization scale for hard-scattering exclusive processes such as deeply virtual meson electroproduction by applying the BLM prescription to the imaginary part of the scattering amplitude and employing a fixed-t dispersion relation to obtain the scale-fixed real part. In this way we resolve the ambiguity in BLM renormalization scale-setting for complex scattering amplitudes. We illustrate this by computing the H generalized parton distribution at leading twist in an analytic quark-diquark model for the parton-proton scattering amplitude which can incorporate Regge exchange contributions characteristic of the deep inelastic structure functions.",
+    "url": "http://arxiv.org/abs/hep-ph/0512247v2"
+  },
+  {
+    "id": "1201.0440",
+    "title": "Deeply Virtual Compton Scattering and Meson Production at JLab/CLAS",
+    "authors": [
+      "Hyon-Suk Jo"
+    ],
+    "abstract": "This report reviews the recent experimental results from the CLAS collaboration (Hall B of Jefferson Lab, or JLab) on Deeply Virtual Compton Scattering (DVCS) and Deeply Virtual Meson Production (DVMP) and discusses their interpretation in the framework of Generalized Parton Distributions (GPDs). The impact of the experimental data on the applicability of the GPD mechanism to these exclusive reactions is discussed. Initial results obtained from JLab 6 GeV data indicate that DVCS might already be interpretable in this framework while GPD models fail to describe the exclusive meson production (DVMP) data with the GPD parameterizations presently used. An exception is the $φ$ meson production for which the GPD mechanism appears to apply. The recent global analyses aiming to extract GPDs from fitting DVCS CLAS and world data are discussed. The GPD experimental program at CLAS12, planned with the upcoming 12 GeV upgrade of JLab, is briefly presented.",
+    "url": "http://arxiv.org/abs/1201.0440v2"
+  },
+  {
+    "id": "1307.0456",
+    "title": "Generalized parton distributions from neutrino experiments",
+    "authors": [
+      "B. Z. Kopeliovich",
+      "Ivan Schmidt",
+      "Marat Siddikov"
+    ],
+    "abstract": "The analysis of deeply virtual meson production is extended to neutrino-production of the pseudo-Goldstone mesons (pions, kaons, eta-mesons) on nucleons, with the flavor content of the recoil baryon either preserved, or changed to a hyperon from the same SU(3) octet. We rely on the SU(3) relations and express all the cross-sections in terms of the proton generalized parton distributions (GPDs). The corresponding amplitudes are calculated at the leading twist level and in the leading order in α_{s}, using a phenomenological parametrization of GPDs. We also included in the analysis the electromagnetic O(alpha_{em})-corrections to neutrino-induced deeply virtual meson production (\\nuDVMP). We found that such electromagnetic corrections decrease with Q^2 in the Bjorken regime less than the standard \\nuDVMP handbag contribution, so the electromagnetic mechanism dominates at large Q^2. The electromagnetic corrections give rise to an angular correlation between the lepton and hadron scattering planes with harmonics sensitive to the real and imaginary parts of the DVMP amplitude. These corrections constitute a few percent effect in the kinematics of the forthcoming MINERvA experiment at Fermilab and should be taken into account in precise tests of GPD parametrizations. For virtualities Q^2~100 GeV^2 these corrections become on a par with \\nuDVMP handbag contributions.",
+    "url": "http://arxiv.org/abs/1307.0456v1"
+  },
+  {
+    "id": "1401.6564",
+    "title": "Generalized parton distributions from neutrino experiments: twist-three effects",
+    "authors": [
+      "B. Z. Kopeliovich",
+      "Ivan Schmidt",
+      "M. Siddikov"
+    ],
+    "abstract": "We study the twist-3 corrections to the neutrino induced deeply virtual meson production due to the chiral odd transversity Generalized Parton Distribution (GPD). We found that in contrast to pion electroproduction, in neutrino-induced processes these corrections are small. This occurs due to large contribution of unpolarized GPDs $H,\\, E$ to the twist-2 amplitude in neutrinoproduction. Our results are important for analyses of the pion and kaon production in the Minerva experiment at FERMILAB.",
+    "url": "http://arxiv.org/abs/1401.6564v1"
+  },
+  {
+    "id": "1512.09014",
+    "title": "Description and interpretation of DVCS measurements",
+    "authors": [
+      "Krešimir Kumerički",
+      "Dieter Müller"
+    ],
+    "abstract": "Having in mind the well-known limitations of certain models of generalized parton distributions (GPDs), we show that the allegedly universal GPDs, describing both deeply virtual Compton scattering (DVCS) and deeply virtual meson production (DVMP) data, fail to describe measurements of deep inelastic scattering. We present a new global DVCS fit that describes reasonably the world data set, which includes now also new measurements from Hall A and CLAS collaborations. We also explicitly illustrate that Compton form factors (CFFs) cannot be unambiguously extracted from photon electroproduction measurements off unpolarized proton alone and we argue that it is more reliable to interpret such measurements in terms of certain CFF combinations, where still some care is needed in order to estimate the propagated error.",
+    "url": "http://arxiv.org/abs/1512.09014v1"
+  },
+  {
+    "id": "1310.5394",
+    "title": "Towards a fitting procedure to deeply virtual meson production -- the next-to-leading order case --",
+    "authors": [
+      "Dieter Mueller",
+      "Tobias Lautenschlager",
+      "Kornelija Passek-Kumericki",
+      "Andreas Schaefer"
+    ],
+    "abstract": "Based on the collinear factorization approach, we present a comprehensive perturbative next-to-leading (NLO) analysis of deeply virtual meson production (DVMP). Our representation in conformal Mellin space can serve as basis for a global fitting procedure to access generalized parton distributions from experimental measurements of DVMP and deeply virtual Compton scattering (DVCS). We introduce a rather general formalism for the evaluation of conformal moments that can be developed further beyond the considered order. We also confirm previous diagrammatical findings in the pure singlet quark channel. Finally, we use the analytic properties of the hard scattering amplitudes to estimate qualitatively the size of radiative corrections and illustrate these considerations with some numerical examples. The results suggest that global NLO GPD fits, including both DVMP and DVCS data, could be more stable than often feared.",
+    "url": "http://arxiv.org/abs/1310.5394v1"
+  },
+  {
+    "id": "1511.04371",
+    "title": "On $γN \\to γρN'$ at large $γρ$ invariant mass",
+    "authors": [
+      "R. Boussarie",
+      "B. Pire",
+      "L. Szymanowski",
+      "S. Wallon"
+    ],
+    "abstract": "Photoproduction of a pair of particles with large invariant mass is a natural extension of collinear QCD factorization theorems which have been much studied for deeply virtual Compton scattering and deeply virtual meson production. We consider the case where the wide angle Compton scattering subprocess $γ(q\\bar q) \\to γρ$ factorizes from generalized parton distribution. At dominant twist, separating the transverse (respectively longitudinal) polarization of the $ρ$ meson allows one to get access to chiral-odd (respectively chiral-even) GPDs. This opens a new way to the extraction of these elusive transversity GPDs.",
+    "url": "http://arxiv.org/abs/1511.04371v1"
+  },
+  {
+    "id": "2411.04092",
+    "title": "Twist-3 contribution to deeply virtual electroproduction of pions",
+    "authors": [
+      "Kornelija Passek-K."
+    ],
+    "abstract": "We discuss deeply virtual meson production (DVMP), focusing on the role of higher-twist contributions in the description of deeply virtual pseudoscalar mesons at experimentally accessible energies. The standard collinear approach at the lowest twist does not adequately describe deeply virtual $π_0$ production. By incorporating twist-2 transversity generalized parton distributions (GPDs) and a twist-3 meson distribution amplitude, we have determined the twist-3 contribution, which includes both the 2-body ($q\\bar{q}$) and 3-body ($q\\bar{q}g$) meson Fock components. Two methods to regularize the end-point singularities are introduced - quark transverse momenta and a gluon mass. The resulting cross sections show good agreement with experimental data, paving the way for a more comprehensive confrontation of theory and experiment at leading order and beyond.",
+    "url": "http://arxiv.org/abs/2411.04092v1"
+  },
+  {
+    "id": "1401.1547",
+    "title": "Higher-twist contributions to neutrino-production of pions",
+    "authors": [
+      "B. Z. Kopeliovich",
+      "Ivan Schmidt",
+      "M. Siddikov"
+    ],
+    "abstract": "In this paper we estimate the size of twist-3 corrections to the deeply virtual meson production in neutrino interactions due to the chiral odd transversity Generalized Parton Distribution (GPD). We conclude that in contrast to pion electroproduction, in neutrino-induced reactions these corrections are small. This happens due to large contribution of unpolarized GPDs H, E to the leading-twist amplitude in neutrinoproduction. We provide a computational code, which can be used for evaluation of the cross-sections accounting for these twist-3 corrections with various GPD models. Our results are particularly relevant for analyses of the pion and kaon production in the Minerva experiment at FERMILAB.",
+    "url": "http://arxiv.org/abs/1401.1547v1"
+  },
+  {
+    "id": "1602.01774",
+    "title": "Revealing transversity GPDs through the photoproduction of a photon and a $ρ$ meson",
+    "authors": [
+      "R. Boussarie",
+      "B. Pire",
+      "L. Szymanowski",
+      "S. Wallon"
+    ],
+    "abstract": "Photoproduction of a pair of particles with large invariant mass is a natural extension of collinear QCD factorization theorems which have been much studied for deeply virtual Compton scattering and deeply virtual meson production. We discuss the production of a photon and a meson, where the wide angle Compton scattering on a meson subprocess factorizes from generalized parton distribution. We calculate at dominant twist and leading order in $α_s$, the production cross-section of a transversely polarized $ρ$ meson which is sensitive to chiral-odd GPDs, and show that it may be measurable in near future JLab experiments.",
+    "url": "http://arxiv.org/abs/1602.01774v2"
+  },
+  {
+    "id": "hep-ph/0511164",
+    "title": "Phi meson electroproduction at small Bjorken-x",
+    "authors": [
+      "P. Kroll"
+    ],
+    "abstract": "It is reported on an analysis of Phi-meson electroproduction at small Bjorken-x within the handbag approach. The amplitudes factorize into generalized parton distributions and a partonic subprocess, electroproduction off gluons. Cross sections and spin density matrix elements are evaluated for Phi-meson electroproduction and found to be in fair agreement with recent HERA data.",
+    "url": "http://arxiv.org/abs/hep-ph/0511164v1"
+  },
+  {
+    "id": "1210.4825",
+    "title": "Flavor structure of generalized parton distributions from neutrino experiments",
+    "authors": [
+      "B. Z. Kopeliovich",
+      "Ivan Schmidt",
+      "M. Siddikov"
+    ],
+    "abstract": "The analysis of deeply virtual meson production is extended to neutrino-production of the pseudo-Goldstone mesons (pions, kaons, eta-mesons) on nucleons, with the flavor content of the recoil baryon either remaining intact, or changing to a hyperon from the SU(3) octet. We rely on the SU(3) relations and express all the cross-sections in terms of the proton generalized parton distributions (GPDs). The corresponding amplitudes are calculated at the leading twist level and in the leading order in α_{s}, using a phenomenological parametrization of GPDs. We provide a computational code, which can be used for evaluation of the cross-sections employing various GPD parametrizations. We conclude that these processes can be studied in the experiment Minerva at FERMILAB, which could supplement the measurements at JLAB and help to extract the GPD flavor structure from data.",
+    "url": "http://arxiv.org/abs/1210.4825v3"
+  },
+  {
+    "id": "1210.6975",
+    "title": "From hard exclusive meson electroproduction to deeply virtual Compton scattering",
+    "authors": [
+      "Peter Kroll",
+      "Hervé Moutarde",
+      "Franck Sabatié"
+    ],
+    "abstract": "We systematically evaluate observables for hard exclusive electroproduction of real photons and compare them to experiment using a set of Generalized Parton Distributions (GPDs) whose parameters are constrained by Deeply Virtual Meson Production data, nucleon form factors and parton distributions. The Deeply Virtual Compton Scattering amplitudes are calculated to leading-twist accuracy and leading order in QCD perturbation theory while the leptonic tensor is treated exactly, without any approximation. This study constitutes a check of the universality of the GPDs. We summarize all relevant details on the parametrizations of the GPDs and describe its use in the handbag approach of the aforementioned hard scattering processes. We observe a good agreement between predictions and measurements of deeply virtual Compton scattering on a wide kinematic range, including most data from H1, ZEUS, HERMES, Hall A and CLAS collaborations for unpolarized and polarized targets when available. We also give predictions relevant for future experiments at COMPASS and JLab after the 12 GeV upgrade.",
+    "url": "http://arxiv.org/abs/1210.6975v3"
+  },
+  {
+    "id": "2310.13837",
+    "title": "NLO corrections to the deeply virtual meson production revisited: impact on the extraction of generalized parton distributions",
+    "authors": [
+      "Marija Čuić",
+      "Goran Duplančić",
+      "Krešimir Kumerički",
+      "Kornelija Passek-K."
+    ],
+    "abstract": "We revisit the next-to-leading order (NLO) perturbative QCD corrections for the deeply virtual meson production (DVMP) process, exploring its phenomenology both in isolation and in a multichannel fit combined with deeply virtual Compton scattering (DVCS). Our approach involves the conformal partial wave (CPaW) formalism, which allows for the straightforward inclusion of higher-order contributions and evolutionary effects. Our findings indicate that a description of the longitudinal component of the vector meson DVMP cross-section at high energies is achievable only at NLO within the standard collinear approach. Furthermore, we demonstrate a simultaneous description of DIS, DVCS, and DVMP processes, providing insights into the proton structure described at NLO by unique universal generalized parton distribution (GPD) functions.",
+    "url": "http://arxiv.org/abs/2310.13837v2"
+  },
+  {
+    "id": "2605.14092",
+    "title": "Matching collinear factorization with color-glass condensate for inclusive and exclusive deep inelastic scattering",
+    "authors": [
+      "Shohini Bhattacharya",
+      "Chuan-Qi He",
+      "Zhong-Bo Kang",
+      "Diego Padilla",
+      "Jani Penttala"
+    ],
+    "abstract": "Collinear factorization and color-glass condensate (CGC) effective field theory are generally treated as separate approaches for calculating scattering amplitudes, valid in different kinematic regimes. For deep inelastic scattering at high photon virtuality and high center-of-mass energy, however, both of these approaches should be applicable. By expressing collinear parton distributions and generalized parton distributions in the shockwave approximation, we show that the resulting collinear-factorization amplitudes exactly reproduce the large-$Q^2$ expansion of CGC amplitudes for inclusive deep inelastic scattering, deeply virtual Compton scattering, and deeply virtual meson production. The matching holds directly at the amplitude level and includes both logarithmically enhanced and finite contributions. Our results establish the consistency between collinear factorization and the CGC in their common region of validity, clarify the origin of large momentum logarithms within the CGC framework, and provide a path toward combining high-energy and collinear evolution in a unified description of hadronic structure at small $x$ and large momentum scales.",
+    "url": "http://arxiv.org/abs/2605.14092v1"
+  },
+  {
+    "id": "1712.04198",
+    "title": "Nucleon and nuclear structure through dilepton production",
+    "authors": [
+      "I. V. Anikin",
+      "N. Batzell",
+      "M. Boer",
+      "R. Boussarie",
+      "V. M. Braun",
+      "S. J. Brodsky",
+      "A. Camsonne",
+      "W. C. Chang",
+      "L. Colaneri",
+      "S. Dobbs",
+      "A. V. Efremov",
+      "K. Gnanvo",
+      "O. Gryniuk",
+      "M. Guidal",
+      "V. Guzey",
+      "C. E. Hyde",
+      "Y. Ilieva",
+      "S. Joosten",
+      "P. Kroll",
+      "K. Kumericki",
+      "Z. -E. Meziani",
+      "D. Müller",
+      "K. M. Semenov-Tian-Shansky",
+      "S. Stepanyan",
+      "L. Szymanowski",
+      "V. Tadevosyan",
+      "O. V. Teryaev",
+      "M. Vanderhaeghen",
+      "E. Voutier",
+      "J. Wagner",
+      "C. Weiss",
+      "Z. W. Zhao"
+    ],
+    "abstract": "Transverse momentum distributions and generalized parton distributions provide a comprehensive framework for the three-dimensional imaging of the nucleon and the nucleus experimentally using deeply virtual semi-exclusive and exclusive processes. The advent of combined high luminosity facilities and large acceptance detector capabilities enables experimental investigation of the partonic structure of hadrons with time-like virtual probes, in complement to the rich on-going space-like virtual probe program. The merits and benefits of the dilepton production channel for nuclear structure studies are discussed within the context of the International Workshop on Nucleon and Nuclear Structure through Dilepton Production taking place at the European Center for Theoretical Studies in Nuclear Physics and Related Areas (ECT$^{\\star}$) of Trento. Particularly, the double deeply virtual Compton scattering, the time-like Compton scattering, the deeply virtual meson production, and the Drell-Yan processes are reviewed and a strategy for high impact experimental measurements is proposed.",
+    "url": "http://arxiv.org/abs/1712.04198v2"
+  },
+  {
+    "id": "1605.00364",
+    "title": "Accessing proton generalized parton distributions and pion distribution amplitudes with the exclusive pion-induced Drell-Yan process at J-PARC",
+    "authors": [
+      "Takahiro Sawada",
+      "Wen-Chen Chang",
+      "Shunzo Kumano",
+      "Jen-Chieh Peng",
+      "Shinya Sawada",
+      "Kazuhiro Tanaka"
+    ],
+    "abstract": "Generalized parton distributions (GPDs) encoding multidimensional information of hadron partonic structure appear as the building blocks in a factorized description of hard exclusive reactions. The nucleon GPDs have been accessed by deeply virtual Compton scattering and deeply virtual meson production with lepton beam. A complementary probe with hadron beam is the exclusive pion-induced Drell-Yan process. In this paper, we discuss recent theoretical advances on describing this process in terms of nucleon GPDs and pion distribution amplitudes. Furthermore, we address the feasibility of measuring the exclusive pion-induced Drell-Yan process $π^- p \\to μ^+μ^- n$ via a spectrometer at the High Momentum Beamline being constructed at J-PARC in Japan. Realization of such measurement at J-PARC will provide a new test of perturbative QCD descriptions of a novel class of hard exclusive reactions. It will also offer the possibility of experimentally accessing nucleon GPDs at large timelike virtuality.",
+    "url": "http://arxiv.org/abs/1605.00364v2"
+  },
+  {
+    "id": "2607.15214",
+    "title": "Next-to-next-to-leading order QCD corrections to pion (kaon)-induced exclusive Drell-Yan process",
+    "authors": [
+      "Yu Jia",
+      "Bernard Pire",
+      "Qin-Tao Song",
+      "Guang Tang",
+      "Zhe-Yu Wang"
+    ],
+    "abstract": "The high-energy pion and kaon beams proposed for future experiments at J-PARC offer a unique opportunity to investigate exclusive Drell-Yan processes induced by pions or kaons, which correspond to inverse deeply virtual meson production with $M=π,K$. To facilitate precise comparisons between theoretical predictions and forthcoming experimental data, we calculate the next-to-next-to-leading order (NNLO) QCD corrections to the processes $π^- p\\to γ^*(\\to l^+l^-) + n$ and $K^- p\\to γ^*(\\to l^+l^-) + Λ$. Our calculations are performed within the generalized parton distribution (GPD) factorization framework, accurate to leading twist in the generalized Bjorken limit ($Q^2\\gg |t|,\\,Λ_{\\rm QCD}^2$). We find that the NNLO QCD corrections are substantial and positive; therefore, their inclusion is imperative for reliable theoretical predictions in confrontation with future experiments.",
+    "url": "http://arxiv.org/abs/2607.15214v1"
+  },
+  {
+    "id": "2604.28164",
+    "title": "Deeply virtual pion production through two-loop order",
+    "authors": [
+      "Wen Chen",
+      "Feng Feng",
+      "Yu Jia",
+      "Qin-Tao Song",
+      "Guang Tang",
+      "Zhe-Yu Wang"
+    ],
+    "abstract": "Deeply virtual meson production (DVMP) is among the most prominent channels to extract the nucleon's generalized parton distributions (GPDs) at $ep$ scattering facilities such as {\\tt JLab} and the upcoming {\\tt EIC/EicC} experiments, which plays a vital role in unravelling the three-dimensional internal structure of nucleon. In this work we calculate for the first time the next-to-next-to-leading order (NNLO) QCD radiative corrections to the DV$π$P processes $γ_L^* p\\to π^+ n$ and $γ_L^* p\\to π^0 p$ in the generalized Bjorken limit $Q^2\\gg \\vert t\\vert, Λ_{\\text{QCD}}^2$, accurate at the leading twist within collinear factorization framework. The impact of the two-loop QCD corrections appears to be positive and substantial, including which considerably improves the agreement between the perturbative QCD prediction and the available {\\tt JLab} data. In addition to the differential longitudinal DV$π$P cross section, we also study the impact of the two-loop QCD corrections on the transverse single-spin asymmetries (TSSA) in some benchmark kinematics at {\\tt JLab}, {\\tt EIC} and {\\tt EicC}.",
+    "url": "http://arxiv.org/abs/2604.28164v2"
+  },
+  {
+    "id": "2412.14110",
+    "title": "Gluon Unpolarized, Polarized, and Transversity GPDs from Lattice QCD: Lorentz-Covariant Parametrization (Part I)",
+    "authors": [
+      "Jakob Schoenleber",
+      "Raza Sabbir Sufian",
+      "Taku Izubuchi",
+      "Yi-Bo Yang"
+    ],
+    "abstract": "We identify the matrix elements necessary to determine the leading-twist gluon generalized parton distributions (GPDs) $H_g,~E_g,~\\wt{H}_g,~\\wt{E}_g,~H^T_g,~E^T_g, \\wt{H}^T_g ,~\\wt{E}^T_g$ in lattice QCD calculations. We present a method to achieve a Lorentz-covariant parameterization of the matrix elements in terms of a linearly independent basis of tensor structures. This parameterization is crucial for projecting lattice QCD matrix elements onto light cone distributions. For the first time, we determine the corresponding components that project onto the linear combinations of invariant amplitudes, which reduce to the different gluon GPDs in the light cone limit and enable their separation in a lattice QCD calculation for spin-$0$ and spin-$\\frac{1}{2}$ hadrons. Hence, this work lays the foundation for the numerical determination of the gluon GPDs from first-principle lattice QCD calculations, directly advancing our understanding of the mass and spin structures and mechanical properties of the nucleon, as well as the physics underlying deeply virtual Compton scattering and deeply virtual meson production in a range of experimental processes.",
+    "url": "http://arxiv.org/abs/2412.14110v2"
+  },
+  {
+    "id": "1009.2356",
+    "title": "What did we learn about GPDs from hard exclusive electroproduction of mesons?",
+    "authors": [
+      "P. Kroll"
+    ],
+    "abstract": "It is reported on an analysis of electroproduction of light mesons at small Bjorken-x within the handbag approach. The partonic subprocesses, meson electroproduction off quarks or gluons, are calculated within the modified perturbative approach in which quark transverse momenta are retained. The soft hadronic matrix elements, generalized parton distributions, are constructed by means of double distributions. The constraints from parton distributions and sum rules are taken into account. Various moments of these generalized parton distributions are compared to recent results from lattice gauge theories.",
+    "url": "http://arxiv.org/abs/1009.2356v1"
+  },
+  {
+    "id": "hep-ex/0207016",
+    "title": "The Generalized Parton Distributions program at Jefferson Lab",
+    "authors": [
+      "F. Sabatie"
+    ],
+    "abstract": "The Generalized Parton Distributions (GPD) have drawn a lot of interest from the theoretical community since 1997, but also from the experimental community and especially at Jefferson Lab. First, the results for Deeply Virtual Compton Scattering (DVCS) at 4.2 GeV beam energy have recently been extracted from CLAS data. The single spin asymmetry shows a remarkably clean sine wave despite the rather low Q2 achievable at this energy. Two new dedicated DVCS experiments using 6 GeV beam will run in 2003 and 2004 in Hall A and Hall B respectively. Both experiments will yield very accurate results over a wide range of kinematics, and allow for the first time a precise test of the factorization of the DVCS process. Assuming the Bjorken regime is indeed reached, these experiments will allow the extraction of linear combinations of GPD's and put strong constraints on the available phenomenological models. Upon successful completion of both experiments, a wider experimental program at 6 GeV can be envisioned, using for instance Deuterium targets trying to nail down the neutron and deuteron GPD's. In addition, resonances can be probed using DeltaVCS where one produces a resonance in the final state. Finally, the 12 GeV upgrade of Jefferson Lab extends the available kinematical range, and will allow us to perform a complete, high precision GPD program using various reactions among which, Deeply Virtual Meson Electroproduction (DVMP) and DVCS.",
+    "url": "http://arxiv.org/abs/hep-ex/0207016v1"
+  },
+  {
+    "id": "1302.7308",
+    "title": "Revealing CFFs and GPDs from experimental measurements",
+    "authors": [
+      "Kresimir Kumericki",
+      "Dieter Mueller",
+      "Morgan Murray"
+    ],
+    "abstract": "We report on the status of the phenomenological access of generalized parton distributions from photon and meson electroproduction off proton. Thereby, we emphasize the role of HERMES data for deeply virtual Compton scattering, which allows us to map various asymmetries into the space of Compton form factors.",
+    "url": "http://arxiv.org/abs/1302.7308v1"
+  },
+  {
+    "id": "0806.2536",
+    "title": "Hard electroproduction of vector mesons",
+    "authors": [
+      "P. Kroll"
+    ],
+    "abstract": "It is reported on a global analysis of hard vector-meson electroproduction which is based on the handbag factorization. The generalized parton distributions are constructed from their forward limits with the help of double distributions and the partonic subprocesses are calculated within the modified perturbative approach.",
+    "url": "http://arxiv.org/abs/0806.2536v1"
+  },
+  {
+    "id": "1312.4723",
+    "title": "Transversity effects in light meson leptoproduction",
+    "authors": [
+      "S. V. Goloskokov"
+    ],
+    "abstract": "The light meson electroproduction is analyzed within the handbag approach. We consider the leading-twist contribution together with the transversity effects. We show that the transversity Generalized Parton Distributions (GPDs), $H_T$ and $\\bar E_T$ are essential in the description of spin effects in the pseudoscalar and vector meson leptoproduction.",
+    "url": "http://arxiv.org/abs/1312.4723v1"
+  },
+  {
+    "id": "0712.0490",
+    "title": "Diffractive vector meson electroproduction at small Bjorken $x$ within GPD approach",
+    "authors": [
+      "S. V. Goloskokov"
+    ],
+    "abstract": "We study light vector meson electroproduction at small $x$ within the generalized parton distributions (GPDs) model. The modified perturbative approach is used, where the quark transverse degrees of freedom in the vector meson wave function and hard subprocess are considered. Our results on the cross section and spin observables are in good agreement with experiment",
+    "url": "http://arxiv.org/abs/0712.0490v1"
+  },
+  {
+    "id": "1910.01979",
+    "title": "Transition Distribution Amplitudes : from JLab to EIC",
+    "authors": [
+      "L. Szymanowski",
+      "B. Pire",
+      "K. Semenov-Tian-Shansky"
+    ],
+    "abstract": "Baryon-to-meson Transition Distribution Amplitudes extend both the concepts of generalized parton distributions and baryon distribution amplitudes encoding valuable complementary information on the 3-dimensional hadronic structure. The recent analysis of backward meson electroproduction at JLab supports the hope to perform femto-photography of hadrons from a brand new perspective.and in particular opens a new domain for EIC experiments.",
+    "url": "http://arxiv.org/abs/1910.01979v1"
+  },
+  {
+    "id": "1709.01063",
+    "title": "Exclusive pion-induced Drell-Yan process at J-PARC for accessing the nucleon GPDs and soft nonfactorizable mechanism",
+    "authors": [
+      "Kazuhiro Tanaka"
+    ],
+    "abstract": "Generalized parton distributions (GPDs) encoding multidimensional information of hadron partonic structure appear as the building blocks in a factorized description of hard exclusive reactions. The nucleon GPDs have been accessed by deeply virtual Compton scattering and deeply virtual meson production with lepton beam. A complementary probe with hadron beam is shown to be the exclusive pion-induced Drell-Yan process, $π^- p \\to μ^+ μ^- n$, as demonstrated by recent theoretical advances on describing this process in terms of QCD factorization as the partonic subprocess convoluted with the nucleon GPDs and the pion distribution amplitudes, and by the feasibility study for its measurement via a spectrometer at the High Momentum Beamline being constructed at J-PARC in Japan. We also discuss the possible soft partonic mechanisms beyond the QCD factorization framework, and present an estimate of the soft mechanisms at J-PARC kinematics, making use of dispersion relations and quark-hadron duality. Realization of the measurement of the exclusive pion-induced Drell-Yan process at J-PARC will provide a new test of QCD descriptions of a novel class of hard exclusive reactions, and also offer the possibility of experimentally accessing nucleon GPDs at large timelike virtuality.",
+    "url": "http://arxiv.org/abs/1709.01063v1"
+  },
+  {
+    "id": "hep-ph/0412325",
+    "title": "Electroproduction of Vector Mesons at Small $x$",
+    "authors": [
+      "S. V. Goloskokov"
+    ],
+    "abstract": "Vector meson electroproduction is analyzed within the two-gluon (2G) model and the generalized parton distribution (GPD) approach at small $x$-Bjorken. We demonstrate that 2G and GPD models are not completely equivalent. At the same time, both models are in reasonable agreement with available experimental data on light vector meson electroproduction.",
+    "url": "http://arxiv.org/abs/hep-ph/0412325v2"
+  },
+  {
+    "id": "2112.04837",
+    "title": "Analysis of virtual meson production in solvable (1+1) dimensional scalar field theory",
+    "authors": [
+      "Yongwoo Choi",
+      "Ho-Meoyng Choi",
+      "Chueng-Ryong Ji",
+      "Yongseok Oh"
+    ],
+    "abstract": "Light-front time-ordered amplitudes are investigated in the virtual scalar meson production process in (1+1) dimensions using the solvable scalar field theory extended from the conventional Wick-Cutkosky model. There is only one Compton form factor (CFF) in the (1+1) dimensional computation of the virtual meson production process, and we compute both the real and imaginary parts of the CFF for the entire kinematic regions of $Q^2>0$ and $t<0$. We then analyze the contribution of each and every light-front time-ordered amplitude to the CFF as a function of $Q^2$ and $t$. In particular, we discuss the significance of the \"cat's ears\" contributions for gauge invariance and the validity of the \"handbag dominance\" in the formulation of the generalized parton distribution (GPD) function used typically in the analysis of deeply virtual meson production processes. We explicitly derive the GPD from the \"handbag\" light-front time-ordered amplitudes in the $-t/Q^2<<1$ limit and verify that the integrations of the GPD over the light-front longitudinal momentum fraction for the DGLAP and ERBL regions correspond to the valence and nonvalence contributions of the electromagnetic form factor that we have recently reported [Phys. Rev. D $\\textbf{103}$, 076002 (2021)]. We also discuss the correspondence of the GPD to the parton distribution function for the analysis of the deep inelastic lepton-hadron scattering process and the utility of the new light-front longitudinal spatial variable $\\tilde{z}$.",
+    "url": "http://arxiv.org/abs/2112.04837v1"
+  },
+  {
+    "id": "1703.02190",
+    "title": "QCD mechanisms for accessing the nucleon GPDs with the exclusive pion-induced Drell-Yan process at J-PARC",
+    "authors": [
+      "Kazuhiro Tanaka"
+    ],
+    "abstract": "Generalized parton distributions (GPDs) encoding multidimensional information of hadron partonic structure appear as the building blocks in a factorized description of hard exclusive reactions. The nucleon GPDs have been accessed by deeply virtual Compton scattering and deeply virtual meson production with lepton beam. A complementary probe with hadron beam is the exclusive pion-induced Drell-Yan process. We discuss recent theoretical advances on describing this process in terms of the partonic subprocess convoluted with the nucleon GPDs and the pion distribution amplitudes. Furthermore, we mention the feasibility study for measuring the exclusive pion-induced Drell-Yan process, $π^- p \\to μ^+ μ^- n$, via a spectrometer at the High Momentum Beamline being constructed at J-PARC in Japan. We also point out the possible soft partonic mechanisms beyond the QCD factorization framework, which could give important contributions at J-PARC kinematics, and present an estimate of the soft mechanisms making use of dispersion relations and quark-hadron duality. Realization of the measurement of the exclusive pion-induced Drell-Yan process at J-PARC will provide a new test of QCD descriptions of a novel class of hard exclusive reactions. It will also offer the possibility of experimentally accessing nucleon GPDs at large timelike virtuality.",
+    "url": "http://arxiv.org/abs/1703.02190v1"
+  },
+  {
+    "id": "hep-ph/0212017",
+    "title": "Demystifying generalized parton distributions",
+    "authors": [
+      "A. Freund"
+    ],
+    "abstract": "In this paper, I will explain in as simple and intuitive physical terms as possible what generalized parton distributions are, what new information about the structure of hadrons they convey and therefore what picture of the hadron will emerge. To develop this picture, I will use the example of deeply virtual Compton scattering (DVCS) and exclusive meson electroproduction processes. Based on this picture, I will make some general predictions for these processes.",
+    "url": "http://arxiv.org/abs/hep-ph/0212017v2"
+  },
+  {
+    "id": "2008.13594",
+    "title": "Lepton-pair production in hard exclusive hadron-hadron collisions",
+    "authors": [
+      "S. V. Goloskokov",
+      "P. Kroll",
+      "O. Teryaev"
+    ],
+    "abstract": "We investigate lepton-pair production in hard exclusive hadron-hadron collisions. We consider a double handbag (DH) mechanism in which the process amplitude factorizes in hard subprocesses, qq -> qq gamma* and qg -> qg gamma*, and in soft hadron matrix elements parameterized as generalized parton distributions (GPDs). Employing GPDs extracted from exclusive meson electroproduction, we present predictions for the lepton-pair cross section at kinematics typical for the LHC, NICA and FAIR. It turns out from our numerical studies that the quark-gluon subprocess dominates by far, the quark-quark (antiquark) subprocesses are almost negligible.",
+    "url": "http://arxiv.org/abs/2008.13594v1"
+  },
+  {
+    "id": "1109.0179",
+    "title": "Exploring the nucleon structure through GPDs and TDAs in hard exclusive processes",
+    "authors": [
+      "B. Pire",
+      "K. Semenov-Tian-Shansky",
+      "L. Szymanowski",
+      "J. Wagner"
+    ],
+    "abstract": "Generalized Parton Distributions (GPDs) offer a new way to access the quark and gluon nucleon structure. We review recent progress in this domain, emphasizing the need to supplement the experimental study of deeply virtual Compton scattering by its crossed version, timelike Compton scattering. We also describe the extension of the GPD concept to three quark operators and the relevance of their nucleon to meson matrix elements, namely the transition distribution amplitudes (TDAs) which factorize in backward meson electroproduction and related processes. We discuss the main properties of the TDAs. \\",
+    "url": "http://arxiv.org/abs/1109.0179v2"
+  },
+  {
+    "id": "0706.2587",
+    "title": "Electroproduction of longitudinally polarized vector mesons",
+    "authors": [
+      "P. Kroll"
+    ],
+    "abstract": "It is reported on an analysis of electroproduction of light vector mesons at small Bjorken-x within the handbag approach. The partonic subprocesses, meson electroproduction off quarks or gluons, are calculated within the modified perturbative approach in which quark transverse momenta are retained. The soft hadronic matrix elements, generalized parton distributions, are constructed from the CTEQ6 parton distribution functions by means of double distributions. The cross sections for longitudinal polarized virtual photons evaluated from this approach, are in very good agreement with experiment in a wide range of kinematics. Talk presented at the DIS2007 conference, Munich (2007)",
+    "url": "http://arxiv.org/abs/0706.2587v1"
+  },
+  {
+    "id": "1601.07338",
+    "title": "GPDs in heavy meson production and Compton scattering",
+    "authors": [
+      "D. Yu. Ivanov",
+      "B. Pire",
+      "L. Szymanowski",
+      "J. Wagner"
+    ],
+    "abstract": "Exclusive processes of heavy meson production and spacelike and timelike deeply virtual Compton scattering allow us to investigate the hadron structure in terms of Generalized Parton Distributions (GPDs). We review recent developments in the NLO description of such processes.",
+    "url": "http://arxiv.org/abs/1601.07338v1"
+  },
+  {
+    "id": "hep-ph/0207176",
+    "title": "Overview on All Reactions Linked to GPDs",
+    "authors": [
+      "Marc Vanderhaeghen"
+    ],
+    "abstract": "A short overview is given on how generalized parton distributions (GPDs) enter in a variety of hard exclusive processes such as deeply virtual Compton scattering (DVCS) and hard meson electroproduction reactions on the nucleon. We firstly discuss the links between GPDs and elastic nucleon form factors which represent powerful constraints on parametrizations of GPDs. Subsequently, we show some key observables which are sensitive to the various hadron structure aspects of the GPDs, and which are at present under experimental investigation at different facilities (HERMES, H1/ZEUS, JLab and Compass), or will be addressed by experiments in the near future.",
+    "url": "http://arxiv.org/abs/hep-ph/0207176v1"
+  },
+  {
+    "id": "hep-ph/0507261",
+    "title": "Deeply virtual vector meson electroproduction at small Bjorken-x",
+    "authors": [
+      "P. Kroll"
+    ],
+    "abstract": "It is reported on an analysis of vector meson electroproduction at small Bjorken-x within the handbag approach. Using a model for the generalized parton distribution and calculating the partonic subprocess, electroproduction off gluons, within the modified perturbative approach, cross sections and spin density matrix elements are evaluated. The numerical results agree fairly well with recent HERA data.",
+    "url": "http://arxiv.org/abs/hep-ph/0507261v1"
+  },
+  {
+    "id": "2105.14767",
+    "title": "Exclusive electro-weak production of a charmed meson at high energy",
+    "authors": [
+      "B. Pire",
+      "L. Szymanowski",
+      "J. Wagner"
+    ],
+    "abstract": "Exclusive electro-weak processes have peculiar features which make them complementary to usually discussed deeply virtual electroproduction processes such as deep virtual Compton scattering or meson production (and the corresponding crossed reactions). They allow in particular single charmed meson production, which we study in two different contexts : electroproduction at an electron ion collider and neutrino-production at a medium energy neutrino facility. We rely on the QCD collinear factorization framework where generalized parton distributions allow physicists to perform a nucleon tomography.",
+    "url": "http://arxiv.org/abs/2105.14767v1"
+  },
+  {
+    "id": "1912.05165",
+    "title": "Nucleon-to-meson transition distribution amplitudes in impact parameter space",
+    "authors": [
+      "Bernard Pire",
+      "Kirill Semenov-Tian-Shansky",
+      "Lech Szymanowski"
+    ],
+    "abstract": "Recent analyses of backward meson electroproduction support the validity of a collinear QCD factorization framework for these hard exclusive reactions. This opens a way to the extraction of nucleon-to-meson transition distribution amplitudes (TDAs) from the experimental data. Similarly to the generalized parton distributions, TDAs - after the Fourier transform in the transverse plane - carry valuable information on the transverse location of hadron constituents. We address the properties of integrated nucleon-to-meson TDAs in the impact parameter representation. We argue that the emerging picture provides an intuitive interpretation for the hadron structural information contained in nucleon-to-meson TDAs and allows to study diquark-quark contents of fast moving hadrons in the transverse plane.",
+    "url": "http://arxiv.org/abs/1912.05165v1"
+  }
+]
