@@ -1,0 +1,8 @@
+mcp>=1.10,<2
+astroquery>=0.4.8
+arxiv>=2.1
+anthropic>=0.40
+python-dotenv>=1.0
+pdg>=0.2
+notebook
+ipykernel

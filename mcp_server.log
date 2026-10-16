@@ -1,0 +1,156 @@
+2026-10-14 15:39:01,082 [server] INFO Processing request of type ListToolsRequest
+2026-10-14 15:39:01,971 [server] INFO Processing request of type CallToolRequest
+2026-10-14 15:39:01,972 [server] INFO query_simbad('Betelgeuse')
+2026-10-14 15:39:06,605 [server] INFO Processing request of type ListToolsRequest
+2026-10-14 15:39:07,523 [server] INFO Processing request of type CallToolRequest
+2026-10-14 15:39:07,523 [server] INFO search_arxiv('abs:Betelgeuse', max_results=3)
+2026-10-14 15:39:07,523 [server] INFO Requesting page (first: True, try: 0): https://export.arxiv.org/api/query?search_query=abs%3ABetelgeuse&id_list=&sortBy=submittedDate&sortOrder=descending&start=0&max_results=50
+2026-10-14 15:39:07,873 [server] INFO Got first page: 50 of 185 total results
+2026-10-14 15:39:07,877 [server] INFO Processing request of type ListToolsRequest
+2026-10-14 15:39:08,858 [server] INFO Processing request of type ListToolsRequest
+2026-10-14 15:39:10,977 [server] INFO Processing request of type CallToolRequest
+2026-10-14 15:39:10,977 [server] INFO query_simbad('Betelgeuse')
+2026-10-14 15:39:13,127 [server] INFO Processing request of type CallToolRequest
+2026-10-14 15:39:13,127 [server] INFO search_arxiv('abs:Betelgeuse', max_results=3)
+2026-10-14 15:39:13,127 [server] INFO Requesting page (first: True, try: 0): https://export.arxiv.org/api/query?search_query=abs%3ABetelgeuse&id_list=&sortBy=submittedDate&sortOrder=descending&start=0&max_results=50
+2026-10-14 15:39:13,401 [server] INFO Got first page: 50 of 185 total results
+2026-10-14 15:39:22,998 [server] INFO Processing request of type ListToolsRequest
+2026-10-14 15:39:24,986 [server] INFO Processing request of type CallToolRequest
+2026-10-14 15:39:24,986 [server] INFO query_simbad('Antares')
+2026-10-14 15:39:26,856 [server] INFO Processing request of type CallToolRequest
+2026-10-14 15:39:26,856 [server] INFO search_arxiv('abs:Antares', max_results=3)
+2026-10-14 15:39:26,856 [server] INFO Requesting page (first: True, try: 0): https://export.arxiv.org/api/query?search_query=abs%3AAntares&id_list=&sortBy=submittedDate&sortOrder=descending&start=0&max_results=50
+2026-10-14 15:39:28,063 [server] INFO Got first page: 50 of 437 total results
+2026-10-14 15:39:30,800 [server] INFO Processing request of type CallToolRequest
+2026-10-14 15:39:30,800 [server] INFO search_arxiv('abs:Antares AND abs:supergiant', max_results=3)
+2026-10-14 15:39:30,800 [server] INFO Sleeping: 0.231346 seconds
+2026-10-14 15:39:31,033 [server] INFO Requesting page (first: True, try: 0): https://export.arxiv.org/api/query?search_query=abs%3AAntares+AND+abs%3Asupergiant&id_list=&sortBy=submittedDate&sortOrder=descending&start=0&max_results=50
+2026-10-14 15:39:31,952 [server] INFO Got first page: 16 of 16 total results
+2026-10-14 15:39:31,956 [server] INFO Processing request of type CallToolRequest
+2026-10-14 15:39:31,956 [server] INFO search_arxiv('abs:"alpha Scorpii" OR abs:"alf Sco" OR abs:"Antares A"', max_results=3)
+2026-10-14 15:39:31,956 [server] INFO Sleeping: 2.993287 seconds
+2026-10-14 15:39:34,955 [server] INFO Requesting page (first: True, try: 0): https://export.arxiv.org/api/query?search_query=abs%3A%22alpha+Scorpii%22+OR+abs%3A%22alf+Sco%22+OR+abs%3A%22Antares+A%22&id_list=&sortBy=submittedDate&sortOrder=descending&start=0&max_results=50
+2026-10-14 15:39:35,850 [server] INFO Got first page: 50 of 438 total results
+2026-10-14 15:39:45,774 [server] INFO Processing request of type CallToolRequest
+2026-10-14 15:39:45,774 [server] INFO query_simbad('Zunairastar 42')
+2026-10-14 15:39:48,883 [server] INFO Warning: NoResultsWarning: The request executed correctly, but there was no data corresponding to these criteria in SIMBAD
+2026-10-14 15:39:49,800 [server] INFO Processing request of type ListToolsRequest
+2026-10-14 15:39:51,206 [server] INFO Processing request of type CallToolRequest
+2026-10-14 15:39:51,206 [server] INFO query_simbad('Zunairastar 42')
+2026-10-14 15:39:53,473 [server] INFO Warning: NoResultsWarning: The request executed correctly, but there was no data corresponding to these criteria in SIMBAD
+2026-10-14 15:39:57,268 [server] INFO Processing request of type CallToolRequest
+2026-10-14 15:39:58,144 [server] INFO Processing request of type ListToolsRequest
+2026-10-14 15:40:00,110 [server] INFO Processing request of type CallToolRequest
+2026-10-14 15:40:00,111 [server] INFO query_simbad('Betelgeuse')
+2026-10-14 15:40:07,788 [server] INFO Processing request of type CallToolRequest
+2026-10-14 15:40:07,788 [server] INFO query_pdg('eta_c(1S)')
+2026-10-14 15:40:07,958 [server] INFO Processing request of type ListToolsRequest
+2026-10-14 15:40:08,942 [server] INFO Processing request of type CallToolRequest
+2026-10-14 15:40:08,942 [server] INFO query_pdg('eta_c')
+2026-10-14 15:40:09,972 [server] INFO Processing request of type ListToolsRequest
+2026-10-14 15:40:12,591 [server] INFO Processing request of type CallToolRequest
+2026-10-14 15:40:12,592 [server] INFO query_pdg('eta_c(1S)')
+2026-10-14 15:40:12,757 [server] INFO Processing request of type CallToolRequest
+2026-10-14 15:40:12,757 [server] INFO query_pdg('chi_c1(1P)')
+2026-10-14 15:40:12,767 [server] INFO Processing request of type CallToolRequest
+2026-10-14 15:40:12,768 [server] INFO search_arxiv('abs:eta_c meson', max_results=3)
+2026-10-14 15:40:12,768 [server] INFO Requesting page (first: True, try: 0): https://export.arxiv.org/api/query?search_query=abs%3Aeta_c+meson&id_list=&sortBy=submittedDate&sortOrder=descending&start=0&max_results=50
+2026-10-14 15:40:14,105 [server] INFO Got first page: 50 of 31224 total results
+2026-10-14 15:40:16,291 [server] INFO Processing request of type CallToolRequest
+2026-10-14 15:40:16,292 [server] INFO search_arxiv('abs:eta_c', max_results=10)
+2026-10-14 15:40:16,292 [server] INFO Sleeping: 0.789582 seconds
+2026-10-14 15:40:17,083 [server] INFO Requesting page (first: True, try: 0): https://export.arxiv.org/api/query?search_query=abs%3Aeta_c&id_list=&sortBy=submittedDate&sortOrder=descending&start=0&max_results=50
+2026-10-14 15:40:17,843 [server] INFO Got first page: 50 of 201 total results
+2026-10-14 15:40:17,849 [server] INFO Processing request of type CallToolRequest
+2026-10-14 15:40:17,849 [server] INFO search_arxiv('abs:"eta_c"', max_results=10)
+2026-10-14 15:40:17,849 [server] INFO Sleeping: 2.976354 seconds
+2026-10-14 15:40:20,826 [server] INFO Requesting page (first: True, try: 0): https://export.arxiv.org/api/query?search_query=abs%3A%22eta_c%22&id_list=&sortBy=submittedDate&sortOrder=descending&start=0&max_results=50
+2026-10-14 15:40:21,843 [server] INFO Got first page: 50 of 201 total results
+2026-10-14 15:40:32,388 [server] INFO Processing request of type CallToolRequest
+2026-10-14 15:40:32,388 [server] INFO query_pdg('J/psi(1S)')
+2026-10-14 15:40:32,532 [server] INFO Processing request of type ListToolsRequest
+2026-10-14 15:40:33,430 [server] INFO Processing request of type CallToolRequest
+2026-10-14 15:40:33,431 [server] INFO query_pdg('chi_b1(1P)')
+2026-10-14 15:40:33,573 [server] INFO Processing request of type ListToolsRequest
+2026-10-14 15:40:34,469 [server] INFO Processing request of type ListToolsRequest
+2026-10-14 15:40:35,989 [server] INFO Processing request of type CallToolRequest
+2026-10-14 15:40:35,990 [server] INFO query_pdg('chi_b1(1P)')
+2026-10-14 15:40:42,274 [server] INFO Processing request of type ListToolsRequest
+2026-10-14 15:40:43,179 [server] INFO Processing request of type CallToolRequest
+2026-10-14 15:40:43,179 [server] INFO query_simbad('Betelgeuse')
+2026-10-14 15:40:46,938 [server] INFO Processing request of type ListToolsRequest
+2026-10-14 15:40:47,916 [server] INFO Processing request of type CallToolRequest
+2026-10-14 15:40:47,916 [server] INFO search_arxiv('abs:Betelgeuse', max_results=3)
+2026-10-14 15:40:47,916 [server] INFO Requesting page (first: True, try: 0): https://export.arxiv.org/api/query?search_query=abs%3ABetelgeuse&id_list=&sortBy=submittedDate&sortOrder=descending&start=0&max_results=50
+2026-10-14 15:40:48,254 [server] INFO Got first page: 50 of 185 total results
+2026-10-14 15:40:48,257 [server] INFO Processing request of type ListToolsRequest
+2026-10-14 15:40:49,206 [server] INFO Processing request of type ListToolsRequest
+2026-10-14 15:40:51,413 [server] INFO Processing request of type CallToolRequest
+2026-10-14 15:40:51,413 [server] INFO query_simbad('Betelgeuse')
+2026-10-14 15:40:53,726 [server] INFO Processing request of type CallToolRequest
+2026-10-14 15:40:53,726 [server] INFO search_arxiv('abs:Betelgeuse', max_results=3)
+2026-10-14 15:40:53,726 [server] INFO Requesting page (first: True, try: 0): https://export.arxiv.org/api/query?search_query=abs%3ABetelgeuse&id_list=&sortBy=submittedDate&sortOrder=descending&start=0&max_results=50
+2026-10-14 15:40:54,005 [server] INFO Got first page: 50 of 185 total results
+2026-10-14 15:41:04,320 [server] INFO Processing request of type ListToolsRequest
+2026-10-14 15:41:06,365 [server] INFO Processing request of type CallToolRequest
+2026-10-14 15:41:06,366 [server] INFO query_simbad('Antares')
+2026-10-14 15:41:08,762 [server] INFO Processing request of type CallToolRequest
+2026-10-14 15:41:08,762 [server] INFO search_arxiv('abs:Antares', max_results=3)
+2026-10-14 15:41:08,762 [server] INFO Requesting page (first: True, try: 0): https://export.arxiv.org/api/query?search_query=abs%3AAntares&id_list=&sortBy=submittedDate&sortOrder=descending&start=0&max_results=50
+2026-10-14 15:41:09,084 [server] INFO Got first page: 50 of 437 total results
+2026-10-14 15:41:11,587 [server] INFO Processing request of type CallToolRequest
+2026-10-14 15:41:11,588 [server] INFO search_arxiv('abs:Antares AND abs:supergiant', max_results=3)
+2026-10-14 15:41:11,588 [server] INFO Sleeping: 0.465093 seconds
+2026-10-14 15:41:12,055 [server] INFO Requesting page (first: True, try: 0): https://export.arxiv.org/api/query?search_query=abs%3AAntares+AND+abs%3Asupergiant&id_list=&sortBy=submittedDate&sortOrder=descending&start=0&max_results=50
+2026-10-14 15:41:12,117 [server] INFO Got first page: 16 of 16 total results
+2026-10-14 15:41:12,122 [server] INFO Processing request of type CallToolRequest
+2026-10-14 15:41:12,122 [server] INFO search_arxiv('abs:"alpha Scorpii" OR abs:"alf Sco"', max_results=3)
+2026-10-14 15:41:12,123 [server] INFO Sleeping: 2.989013 seconds
+2026-10-14 15:41:15,117 [server] INFO Requesting page (first: True, try: 0): https://export.arxiv.org/api/query?search_query=abs%3A%22alpha+Scorpii%22+OR+abs%3A%22alf+Sco%22&id_list=&sortBy=submittedDate&sortOrder=descending&start=0&max_results=50
+2026-10-14 15:41:15,462 [server] INFO Got first page: 2 of 2 total results
+2026-10-14 15:41:25,571 [server] INFO Processing request of type CallToolRequest
+2026-10-14 15:41:25,572 [server] INFO query_simbad('Zunairastar 42')
+2026-10-14 15:41:29,267 [server] INFO Warning: NoResultsWarning: The request executed correctly, but there was no data corresponding to these criteria in SIMBAD
+2026-10-14 15:41:30,186 [server] INFO Processing request of type ListToolsRequest
+2026-10-14 15:41:32,273 [server] INFO Processing request of type CallToolRequest
+2026-10-14 15:41:32,273 [server] INFO query_simbad('Zunairastar 42')
+2026-10-14 15:41:34,402 [server] INFO Warning: NoResultsWarning: The request executed correctly, but there was no data corresponding to these criteria in SIMBAD
+2026-10-14 15:41:38,063 [server] INFO Processing request of type CallToolRequest
+2026-10-14 15:41:38,962 [server] INFO Processing request of type ListToolsRequest
+2026-10-14 15:41:40,873 [server] INFO Processing request of type CallToolRequest
+2026-10-14 15:41:40,874 [server] INFO query_simbad('Betelgeuse')
+2026-10-14 15:41:48,375 [server] INFO Processing request of type CallToolRequest
+2026-10-14 15:41:48,375 [server] INFO query_pdg('eta_c(1S)')
+2026-10-14 15:41:48,533 [server] INFO Processing request of type ListToolsRequest
+2026-10-14 15:41:49,408 [server] INFO Processing request of type CallToolRequest
+2026-10-14 15:41:49,409 [server] INFO query_pdg('eta_c')
+2026-10-14 15:41:50,445 [server] INFO Processing request of type ListToolsRequest
+2026-10-14 15:41:53,162 [server] INFO Processing request of type CallToolRequest
+2026-10-14 15:41:53,163 [server] INFO query_pdg('eta_c(1S)')
+2026-10-14 15:41:53,335 [server] INFO Processing request of type CallToolRequest
+2026-10-14 15:41:53,335 [server] INFO query_pdg('chi_c1(1P)')
+2026-10-14 15:41:53,345 [server] INFO Processing request of type CallToolRequest
+2026-10-14 15:41:53,345 [server] INFO search_arxiv('abs:eta_c meson', max_results=3)
+2026-10-14 15:41:53,345 [server] INFO Requesting page (first: True, try: 0): https://export.arxiv.org/api/query?search_query=abs%3Aeta_c+meson&id_list=&sortBy=submittedDate&sortOrder=descending&start=0&max_results=50
+2026-10-14 15:41:53,753 [server] INFO Got first page: 50 of 31224 total results
+2026-10-14 15:41:57,056 [server] INFO Processing request of type CallToolRequest
+2026-10-14 15:41:57,057 [server] INFO search_arxiv('abs:"eta_c"', max_results=10)
+2026-10-14 15:41:57,057 [server] INFO Requesting page (first: True, try: 0): https://export.arxiv.org/api/query?search_query=abs%3A%22eta_c%22&id_list=&sortBy=submittedDate&sortOrder=descending&start=0&max_results=50
+2026-10-14 15:41:57,142 [server] INFO Got first page: 50 of 201 total results
+2026-10-14 15:41:57,146 [server] INFO Processing request of type CallToolRequest
+2026-10-14 15:41:57,146 [server] INFO search_arxiv('abs:"\\eta_c"', max_results=10)
+2026-10-14 15:41:57,146 [server] INFO Sleeping: 2.976816 seconds
+2026-10-14 15:42:00,128 [server] INFO Requesting page (first: True, try: 0): https://export.arxiv.org/api/query?search_query=abs%3A%22%5Ceta_c%22&id_list=&sortBy=submittedDate&sortOrder=descending&start=0&max_results=50
+2026-10-14 15:42:00,861 [server] INFO Got first page: 50 of 201 total results
+2026-10-14 15:42:09,839 [server] INFO Processing request of type CallToolRequest
+2026-10-14 15:42:09,840 [server] INFO query_pdg('J/psi(1S)')
+2026-10-14 15:42:09,983 [server] INFO Processing request of type ListToolsRequest
+2026-10-14 15:42:10,891 [server] INFO Processing request of type CallToolRequest
+2026-10-14 15:42:10,891 [server] INFO query_pdg('chi_b1(1P)')
+2026-10-14 15:42:11,030 [server] INFO Processing request of type ListToolsRequest
+2026-10-14 15:42:11,919 [server] INFO Processing request of type ListToolsRequest
+2026-10-14 15:42:13,641 [server] INFO Processing request of type CallToolRequest
+2026-10-14 15:42:13,641 [server] INFO query_pdg('chi_b1(1P)')
+2026-10-15 12:39:25,433 [server] INFO Processing request of type ListToolsRequest
+2026-10-15 12:39:26,876 [server] INFO Processing request of type CallToolRequest
+2026-10-15 12:39:26,877 [server] INFO query_pdg('chi_b1(1P)')
