@@ -1,0 +1,7 @@
+# jpsi-gpd-server (Homework 7). Install from this folder:  pip install -r requirements.txt
+mcp>=1.30,<2          # Python MCP SDK, 1.x API (FastMCP); tested with 1.30.0
+pyyaml>=6.0           # HEPData YAML tables
+requests>=2.31        # HEPData downloads (its bot filter accepts the standard python-requests client)
+pytest>=8             # test script
+jsonschema>=4.20      # tests check outputs against each tool's outputSchema
+-e ./etac-asym        # my physics package (gluon GPDs, J/psi cross section), included in this folder

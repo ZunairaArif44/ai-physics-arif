@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "jpsi-gpd-server": {
+      "command": "/Users/YOUR_MAC_USERNAME/ai-physics-arif/week07/.venv/bin/python",
+      "args": ["/Users/YOUR_MAC_USERNAME/ai-physics-arif/week07/mcp_server_arif.py"],
+      "env": {"HEPDATA_TIMEOUT": "30"}
+    }
+  }
+}

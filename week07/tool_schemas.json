@@ -1,0 +1,699 @@
+{
+  "list_jpsi_tables": {
+    "description": "List the data tables in the HEPData record of the H1 or ZEUS exclusive J/psi measurement,\nwith each table's description, variables and qualifiers (such as Q^2 or W bins).\nUse this first to choose a table for get_jpsi_data.",
+    "inputSchema": {
+      "properties": {
+        "experiment": {
+          "description": "HERA experiment",
+          "enum": [
+            "H1",
+            "ZEUS"
+          ],
+          "title": "Experiment",
+          "type": "string"
+        }
+      },
+      "required": [
+        "experiment"
+      ],
+      "title": "list_jpsi_tablesArguments",
+      "type": "object"
+    },
+    "outputSchema": {
+      "$defs": {
+        "TableSummary": {
+          "properties": {
+            "name": {
+              "title": "Name",
+              "type": "string"
+            },
+            "description": {
+              "title": "Description",
+              "type": "string"
+            },
+            "observable": {
+              "description": "dsigma_dt, sigma, ratio, other or mixed (guessed from the headers)",
+              "title": "Observable",
+              "type": "string"
+            },
+            "dependent": {
+              "description": "dependent variables as 'NAME [UNITS]'",
+              "items": {
+                "type": "string"
+              },
+              "title": "Dependent",
+              "type": "array"
+            },
+            "independent": {
+              "description": "independent variables as 'NAME [UNITS]'",
+              "items": {
+                "type": "string"
+              },
+              "title": "Independent",
+              "type": "array"
+            },
+            "qualifiers": {
+              "description": "distinct qualifiers as 'NAME = VALUE'",
+              "items": {
+                "type": "string"
+              },
+              "title": "Qualifiers",
+              "type": "array"
+            },
+            "n_values": {
+              "title": "N Values",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "name",
+            "description",
+            "observable",
+            "dependent",
+            "independent",
+            "qualifiers",
+            "n_values"
+          ],
+          "title": "TableSummary",
+          "type": "object"
+        }
+      },
+      "properties": {
+        "experiment": {
+          "title": "Experiment",
+          "type": "string"
+        },
+        "inspire_id": {
+          "title": "Inspire Id",
+          "type": "string"
+        },
+        "reference": {
+          "title": "Reference",
+          "type": "string"
+        },
+        "record_url": {
+          "title": "Record Url",
+          "type": "string"
+        },
+        "source": {
+          "description": "'live' or 'cache ...'",
+          "title": "Source",
+          "type": "string"
+        },
+        "tables": {
+          "items": {
+            "$ref": "#/$defs/TableSummary"
+          },
+          "title": "Tables",
+          "type": "array"
+        }
+      },
+      "required": [
+        "experiment",
+        "inspire_id",
+        "reference",
+        "record_url",
+        "source",
+        "tables"
+      ],
+      "title": "RecordSummary",
+      "type": "object"
+    }
+  },
+  "get_jpsi_data": {
+    "description": "Fetch one table of the H1 or ZEUS exclusive J/psi measurement from HEPData (cached locally),\nclean it (bin centres, |t|, stat and sys errors in quadrature, Q^2 cut) and keep it under a data_id\nfor predict_jpsi and chi2_compare.",
+    "inputSchema": {
+      "properties": {
+        "experiment": {
+          "description": "HERA experiment",
+          "enum": [
+            "H1",
+            "ZEUS"
+          ],
+          "title": "Experiment",
+          "type": "string"
+        },
+        "table": {
+          "description": "table name exactly as listed, e.g. 'Table 3'",
+          "minLength": 1,
+          "title": "Table",
+          "type": "string"
+        },
+        "q2_min": {
+          "default": 2.0,
+          "description": "drop points with Q^2 below this (GeV^2)",
+          "maximum": 100.0,
+          "minimum": 0.0,
+          "title": "Q2 Min",
+          "type": "number"
+        }
+      },
+      "required": [
+        "experiment",
+        "table"
+      ],
+      "title": "get_jpsi_dataArguments",
+      "type": "object"
+    },
+    "outputSchema": {
+      "$defs": {
+        "DataPoint": {
+          "properties": {
+            "index": {
+              "title": "Index",
+              "type": "integer"
+            },
+            "W": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "GeV (bin centre if binned)",
+              "title": "W"
+            },
+            "Q2": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "GeV^2 (bin centre if binned)",
+              "title": "Q2"
+            },
+            "abs_t": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "|t| in GeV^2 (bin centre if binned)",
+              "title": "Abs T"
+            },
+            "bins": {
+              "additionalProperties": {
+                "items": {
+                  "type": "number"
+                },
+                "type": "array"
+              },
+              "description": "bin edges [low, high] by variable",
+              "title": "Bins",
+              "type": "object"
+            },
+            "value": {
+              "title": "Value",
+              "type": "number"
+            },
+            "stat": {
+              "title": "Stat",
+              "type": "number"
+            },
+            "sys": {
+              "title": "Sys",
+              "type": "number"
+            },
+            "total_error": {
+              "description": "stat and sys in quadrature (normalization errors excluded)",
+              "title": "Total Error",
+              "type": "number"
+            },
+            "norm_error": {
+              "default": 0.0,
+              "title": "Norm Error",
+              "type": "number"
+            },
+            "units": {
+              "title": "Units",
+              "type": "string"
+            },
+            "observable": {
+              "title": "Observable",
+              "type": "string"
+            },
+            "missing": {
+              "description": "kinematic variables not found in the table",
+              "items": {
+                "type": "string"
+              },
+              "title": "Missing",
+              "type": "array"
+            }
+          },
+          "required": [
+            "index",
+            "value",
+            "stat",
+            "sys",
+            "total_error",
+            "units",
+            "observable"
+          ],
+          "title": "DataPoint",
+          "type": "object"
+        }
+      },
+      "properties": {
+        "data_id": {
+          "title": "Data Id",
+          "type": "string"
+        },
+        "experiment": {
+          "title": "Experiment",
+          "type": "string"
+        },
+        "table": {
+          "title": "Table",
+          "type": "string"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "observable": {
+          "title": "Observable",
+          "type": "string"
+        },
+        "units": {
+          "title": "Units",
+          "type": "string"
+        },
+        "source": {
+          "title": "Source",
+          "type": "string"
+        },
+        "record_url": {
+          "title": "Record Url",
+          "type": "string"
+        },
+        "n_points": {
+          "title": "N Points",
+          "type": "integer"
+        },
+        "n_dropped_q2": {
+          "title": "N Dropped Q2",
+          "type": "integer"
+        },
+        "points": {
+          "items": {
+            "$ref": "#/$defs/DataPoint"
+          },
+          "title": "Points",
+          "type": "array"
+        },
+        "notes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Notes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "data_id",
+        "experiment",
+        "table",
+        "description",
+        "observable",
+        "units",
+        "source",
+        "record_url",
+        "n_points",
+        "n_dropped_q2",
+        "points",
+        "notes"
+      ],
+      "title": "DataSet",
+      "type": "object"
+    }
+  },
+  "predict_jpsi": {
+    "description": "Predict the exclusive J/psi cross section dsigma_T/dt + eps dsigma_L/dt (nb/GeV^2) from my gluon-GPD\ncode (etac-asym, leading order) at the points of a data set or at explicit points. Takes about 2 s per\npoint; at most 60 points per call.",
+    "inputSchema": {
+      "$defs": {
+        "Fill": {
+          "properties": {
+            "W": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "use this W (GeV) where the table gives none",
+              "title": "W"
+            },
+            "Q2": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "use this Q^2 (GeV^2) where the table gives none",
+              "title": "Q2"
+            }
+          },
+          "title": "Fill",
+          "type": "object"
+        },
+        "Kinematics": {
+          "properties": {
+            "W": {
+              "description": "photon-proton energy W in GeV",
+              "title": "W",
+              "type": "number"
+            },
+            "Q2": {
+              "description": "photon virtuality Q^2 in GeV^2",
+              "title": "Q2",
+              "type": "number"
+            },
+            "abs_t": {
+              "description": "|t| in GeV^2",
+              "title": "Abs T",
+              "type": "number"
+            }
+          },
+          "required": [
+            "W",
+            "Q2",
+            "abs_t"
+          ],
+          "title": "Kinematics",
+          "type": "object"
+        }
+      },
+      "properties": {
+        "gpd_model": {
+          "description": "'ours': reciprocal-Gamma + Shuvaev; 'dd': double distribution",
+          "enum": [
+            "ours",
+            "dd"
+          ],
+          "title": "Gpd Model",
+          "type": "string"
+        },
+        "data_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "predict at the points of this data set",
+          "title": "Data Id"
+        },
+        "points": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/Kinematics"
+              },
+              "maxItems": 60,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "or give the points explicitly",
+          "title": "Points"
+        },
+        "scale": {
+          "default": "QM",
+          "description": "mu_F^2 = Q^2+M^2 ('QM') or (Q^2+M^2)/4 ('QM4')",
+          "enum": [
+            "QM",
+            "QM4"
+          ],
+          "title": "Scale",
+          "type": "string"
+        },
+        "epsilon": {
+          "default": 1.0,
+          "description": "photon polarization parameter in sigma_T + eps sigma_L",
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Epsilon",
+          "type": "number"
+        },
+        "fill_missing": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Fill"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "W or Q^2 to use where the data table gives none"
+        }
+      },
+      "required": [
+        "gpd_model"
+      ],
+      "title": "predict_jpsiArguments",
+      "type": "object"
+    },
+    "outputSchema": {
+      "$defs": {
+        "PredPoint": {
+          "properties": {
+            "index": {
+              "title": "Index",
+              "type": "integer"
+            },
+            "W": {
+              "title": "W",
+              "type": "number"
+            },
+            "Q2": {
+              "title": "Q2",
+              "type": "number"
+            },
+            "abs_t": {
+              "title": "Abs T",
+              "type": "number"
+            },
+            "x_B": {
+              "title": "X B",
+              "type": "number"
+            },
+            "xi": {
+              "title": "Xi",
+              "type": "number"
+            },
+            "dsigma_dt_nb_per_gev2": {
+              "title": "Dsigma Dt Nb Per Gev2",
+              "type": "number"
+            },
+            "sigmaL_over_sigmaT": {
+              "title": "Sigmal Over Sigmat",
+              "type": "number"
+            }
+          },
+          "required": [
+            "index",
+            "W",
+            "Q2",
+            "abs_t",
+            "x_B",
+            "xi",
+            "dsigma_dt_nb_per_gev2",
+            "sigmaL_over_sigmaT"
+          ],
+          "title": "PredPoint",
+          "type": "object"
+        }
+      },
+      "properties": {
+        "pred_id": {
+          "title": "Pred Id",
+          "type": "string"
+        },
+        "data_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Data Id"
+        },
+        "gpd_model": {
+          "title": "Gpd Model",
+          "type": "string"
+        },
+        "scale": {
+          "title": "Scale",
+          "type": "string"
+        },
+        "epsilon": {
+          "title": "Epsilon",
+          "type": "number"
+        },
+        "units": {
+          "default": "nb/GeV^2",
+          "title": "Units",
+          "type": "string"
+        },
+        "n_points": {
+          "title": "N Points",
+          "type": "integer"
+        },
+        "seconds": {
+          "title": "Seconds",
+          "type": "number"
+        },
+        "points": {
+          "items": {
+            "$ref": "#/$defs/PredPoint"
+          },
+          "title": "Points",
+          "type": "array"
+        },
+        "notes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Notes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "pred_id",
+        "data_id",
+        "gpd_model",
+        "scale",
+        "epsilon",
+        "n_points",
+        "seconds",
+        "points",
+        "notes"
+      ],
+      "title": "Prediction",
+      "type": "object"
+    }
+  },
+  "chi2_compare": {
+    "description": "Compare a data set with a prediction: chi^2 = sum (d_i - K T_i)^2 / delta_i^2 with the best K,\nndf = N - 1 (or N if K is fixed), pulls, and whether chi^2/ndf <= 2.",
+    "inputSchema": {
+      "properties": {
+        "data_id": {
+          "description": "from get_jpsi_data",
+          "minLength": 1,
+          "title": "Data Id",
+          "type": "string"
+        },
+        "pred_id": {
+          "description": "from predict_jpsi, made at the same points",
+          "minLength": 1,
+          "title": "Pred Id",
+          "type": "string"
+        },
+        "free_norm": {
+          "default": true,
+          "description": "fit one overall normalization K (true) or fix K = 1",
+          "title": "Free Norm",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "data_id",
+        "pred_id"
+      ],
+      "title": "chi2_compareArguments",
+      "type": "object"
+    },
+    "outputSchema": {
+      "properties": {
+        "data_id": {
+          "title": "Data Id",
+          "type": "string"
+        },
+        "pred_id": {
+          "title": "Pred Id",
+          "type": "string"
+        },
+        "free_norm": {
+          "title": "Free Norm",
+          "type": "boolean"
+        },
+        "K": {
+          "description": "best normalization (1 if free_norm is false)",
+          "title": "K",
+          "type": "number"
+        },
+        "K_error": {
+          "title": "K Error",
+          "type": "number"
+        },
+        "chi2": {
+          "title": "Chi2",
+          "type": "number"
+        },
+        "ndf": {
+          "title": "Ndf",
+          "type": "integer"
+        },
+        "chi2_per_ndf": {
+          "title": "Chi2 Per Ndf",
+          "type": "number"
+        },
+        "pulls": {
+          "description": "(data - K prediction)/error for each point",
+          "items": {
+            "type": "number"
+          },
+          "title": "Pulls",
+          "type": "array"
+        },
+        "passes_E1": {
+          "description": "chi2/ndf <= 2, the project's criterion E1",
+          "title": "Passes E1",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "data_id",
+        "pred_id",
+        "free_norm",
+        "K",
+        "K_error",
+        "chi2",
+        "ndf",
+        "chi2_per_ndf",
+        "pulls",
+        "passes_E1"
+      ],
+      "title": "Chi2Result",
+      "type": "object"
+    }
+  }
+}
