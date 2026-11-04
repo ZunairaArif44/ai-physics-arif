@@ -1,0 +1,8 @@
+# Homework 8 notebook. Install inside the Week 7 environment (which already has etac-asym, numpy, pyyaml):
+#   pip install -r requirements.txt
+numpy
+pyyaml
+matplotlib
+jupyter
+anthropic          # only for the live baseline run
+python-dotenv      # reads ANTHROPIC_API_KEY from a git-ignored .env file

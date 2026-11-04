@@ -1,0 +1,95 @@
+% Project architecture (Homework 8), Z. Arif
+\documentclass[tikz,border=6mm]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[scaled=0.92]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{amsmath}
+\usetikzlibrary{positioning,arrows.meta,fit,backgrounds,calc}
+
+\definecolor{navy}{HTML}{102A43}
+\definecolor{plum}{HTML}{6B3E8E}      \definecolor{plumsoft}{HTML}{F0E8F7}
+\definecolor{teal}{HTML}{1E7A68}      \definecolor{tealsoft}{HTML}{DFF1EC}
+\definecolor{amber}{HTML}{B7791F}     \definecolor{ambersoft}{HTML}{FDF1D8}
+\definecolor{blue}{HTML}{1F5FAD}      \definecolor{bluesoft}{HTML}{E3EDFA}
+\definecolor{copper}{HTML}{C0501F}    \definecolor{coppersoft}{HTML}{FBE6DA}
+\definecolor{green}{HTML}{2E7D32}     \definecolor{greensoft}{HTML}{E5F3E6}
+\definecolor{muted}{HTML}{4F5B69}     \definecolor{line}{HTML}{C9D1DB}
+
+\newcommand{\ttt}[1]{\texttt{#1}}
+\newcommand{\planned}{\,{\setlength{\fboxsep}{1.5pt}\colorbox{line}{\scriptsize\color{muted} planned, Week 9}}}
+
+\tikzset{
+  box/.style={draw=#1!55, fill=#1soft, rounded corners=3pt, align=left, inner sep=6pt, font=\small,
+              text width=6.6cm, minimum height=2.5cm, line width=0.8pt},
+  arr/.style={-{Stealth[length=3mm]}, line width=1.2pt, color=navy},
+  lab/.style={font=\footnotesize, align=center, text=navy, fill=white, inner sep=2pt},
+  stage/.style={fill=#1, text=white, font=\bfseries, rounded corners=3pt, inner xsep=7pt, inner ysep=4pt, anchor=east},
+}
+
+\begin{document}
+\begin{tikzpicture}
+
+% ------------------------------------------------------------- titles
+\node[anchor=west, font=\huge\bfseries, text=navy] at (-0.2,2.6) {Project architecture: tool-grounded Claude agent for gluon GPDs on HERA J/$\psi$ data};
+\node[anchor=west, font=\normalsize, text=muted] at (-0.2,1.85) {Zunaira Arif \,·\, Generative AI in Physics Research, Homework 8 \,·\, data flow from raw sources to the evaluated output};
+
+% ------------------------------------------------------------- row 1: data sources
+\node[box=plum, anchor=north west] (hep) at (0,0)
+  {{\bfseries\color{plum} HEPData REST API}\\ H1 elastic J/$\psi$ \ttt{ins694372}\\ (doi:10.17182/hepdata.46134.v1)\\ ZEUS exclusive J/$\psi$ \ttt{ins647777}\\ (doi:10.17182/hepdata.46277.v1)};
+\node[box=plum, right=1.2cm of hep] (papers)
+  {{\bfseries\color{plum} Project papers}\\ 30 papers (GPD models, J/$\psi$ theory and data) as full text \planned};
+\node[box=plum, right=1.2cm of papers] (lit)
+  {{\bfseries\color{plum} Reference values}\\ PDG ($M_{J/\psi}$, $\Gamma_{ee}$, $m_N$); H1 and ZEUS papers (published slopes); my thesis formulas};
+\node[stage=plum] at ($(hep.north west)+(-0.3,-1.25)$) {1 DATA};
+
+% ------------------------------------------------------------- row 2: preprocessing
+\node[box=teal, below=1.6cm of hep] (clean)
+  {{\bfseries\color{teal} Preprocessing in \ttt{get\_jpsi\_data}}\\ \footnotesize unpack YAML archive (cached); bin centres; $t\to|t|$; stat $\oplus$ sys (asymmetric errors symmetrised); keep $Q^2\ge2$ GeV$^2$; units nb/GeV$^2$; flag $W$ ranges, $|t|>1.2$, non-cross-section tables};
+\node[box=teal, below=1.6cm of lit] (gold)
+  {{\bfseries\color{teal} Gold set \ttt{gold\_set\_arif.json}}\\ \footnotesize 36 items with sources: 12 data values, 5 constants, 8 kinematics, 8 fit values, 3 predictions; reference values re-derived independently in the notebook};
+\node[box=teal, below=1.6cm of papers] (rag)
+  {{\bfseries\color{teal} RAG index}\\ \footnotesize split into passages, embed with \ttt{sentence-transformers}, store in FAISS; returns passages with arXiv IDs \planned};
+\node[stage=teal] at ($(clean.north west)+(-0.3,-1.25)$) {2 PREPROCESS};
+\draw[arr] (hep) -- node[lab]{YAML tables\\ (HTTPS GET)} (clean);
+\draw[arr] (lit) -- node[lab]{values copied\\ with source} (gold);
+\draw[arr] (papers) -- node[lab]{PDF text} (rag);
+
+% ------------------------------------------------------------- row 3: AI + tools
+\node[box=amber, below=1.9cm of rag, minimum height=2.9cm] (claude)
+  {{\bfseries\color{amber} AI model: Claude Sonnet 5.5}\\ \ttt{claude-sonnet-5-5} via the Anthropic API; agent loop, at most 12 model calls; system rule: every number from a tool, none from memory};
+\node[box=blue, below=1.9cm of clean, minimum height=2.9cm] (server)
+  {{\bfseries\color{blue} MCP server \ttt{jpsi-gpd-server}}\\ \footnotesize stdio, JSON-RPC 2.0; tools \ttt{list\_jpsi\_tables}, \ttt{get\_jpsi\_data}, \ttt{predict\_jpsi}, \ttt{chi2\_compare}; schema validation, structured errors, call log};
+\node[box=blue, below=1.9cm of gold, minimum height=2.9cm] (base)
+  {{\bfseries\color{blue} Baseline: Claude alone}\\ \footnotesize same model and same gold questions, no tools and no retrieval; answers saved to \ttt{baseline\_responses\_arif.json}};
+\node[stage=amber] at ($(server.north west)+(-0.3,-1.45)$) {3 AI + TOOLS};
+\node[box=green, below=1.0cm of server, minimum height=1.5cm] (code)
+  {{\bfseries\color{green} Physics engine \ttt{etac-asym}}\\ \footnotesize GPD models (ours, DD), LO evolution, J/$\psi$ $d\sigma/dt$};
+\draw[arr] (clean) -- node[lab]{clean data\\ \ttt{data\_id}} (server);
+\draw[arr, <->] (server) -- node[lab, above=1pt]{\ttt{tools/call}\\ $\leftrightarrow$ result} (claude);
+\draw[arr, <->] (server) -- node[lab, right=2pt]{arrays $W,Q^2,|t|$ $\leftrightarrow$ $d\sigma/dt$} (code);
+\draw[arr, dashed] (rag.south) -- node[lab]{passages + arXiv IDs\\ (planned)} (claude.north);
+\draw[arr] (gold.south west) -- node[lab, sloped, above, pos=0.45]{gold questions} (claude.north east);
+\draw[arr] (gold.south) -- node[lab]{same questions} (base.north);
+
+% ------------------------------------------------------------- row 4: evaluation
+\node[box=copper, below=3.8cm of claude, text width=21.6cm, minimum height=2.7cm] (eval)
+  {{\bfseries\color{copper} Evaluation (\ttt{baseline\_arif.ipynb}; protocol \ttt{evaluation\_protocol\_arif.md})}\\[3pt]
+   \textbf{E2, primary metric:} gold-set pass rate in \% of items, answer passes if $|a-g|\le\tau|g|$ with $\tau=1\%$ (0.1\% for masses). Success: $\ge95\%$ ($\ge35/36$) and no failure among the fit values.\\
+   \textbf{E3, baseline comparison:} the same metric for Claude alone; the difference measures what the MCP server adds.\\
+   \textbf{E1, physics check (not an AI metric):} $\chi^2/\mathrm{ndf}\le2$ per table with one free normalization $K$, plus the fraction of points inside their error bars.};
+\node[stage=copper] at ($(eval.north west)+(-0.3,-1.3)$) {4 EVALUATE};
+\coordinate (ea) at ($(eval.north)+(-7.8,0)$);
+\coordinate (eb) at ($(eval.north)+(0,0)$);
+\coordinate (ec) at ($(eval.north)+(7.8,0)$);
+\draw[arr] (code.south) -- node[lab, pos=0.45]{fit results $K$, $\chi^2/\mathrm{ndf}$} (code.south |- eval.north);
+\draw[arr] (claude.south) -- node[lab]{agent answers\\ + tool-call log} (claude.south |- eval.north);
+\draw[arr] (base.south) -- node[lab]{baseline answers} (base.south |- eval.north);
+\draw[arr, rounded corners=8pt] (gold.east) -- ++(0.7,0) |- node[lab, pos=0.25]{gold\\ values} (eval.east);
+
+% ------------------------------------------------------------- row 5: output
+\node[draw=navy, fill=white, rounded corners=3pt, below=1.1cm of eval, text width=21.6cm, align=center, inner sep=7pt, font=\small] (out)
+  {\textbf{Evaluated output:} pass rate (agent vs.\ Claude alone), per-item deviations, $\chi^2/\mathrm{ndf}$ and $K$ per table, plots; then the validated $H^g$ is used for $\eta_c$ predictions at the EIC (Weeks 12--13)};
+\draw[arr] (eval) -- node[lab]{metrics and verdict} (out);
+
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,368 @@
+{
+ "name": "Week 8 gold set: exclusive J/psi electroproduction and gluon-GPD pipeline",
+ "version": "2026-11-03",
+ "author": "Zunaira Arif",
+ "scoring": "an answer passes if |answer - gold| <= rel_tol * |gold| (answer in the stated unit)",
+ "items": [
+  {
+   "id": "G01",
+   "category": "A_data",
+   "question": "In the H1 measurement of exclusive J/psi electroproduction (H1 Collaboration, Eur. Phys. J. C 46 (2006) 585, arXiv:hep-ex/0510016; HEPData record ins694372, Table 8: Q^2 bin 2-5 GeV^2, W 40-160 GeV), what is the measured dsigma/dt in the bin 0.0 < |t| < 0.08 GeV^2?",
+   "answer": 107.0,
+   "unit": "nb/GeV^2",
+   "rel_tol": 0.01,
+   "source": "H1 Collaboration, Eur. Phys. J. C 46 (2006) 585, arXiv:hep-ex/0510016; HEPData doi:10.17182/hepdata.46134.v1/t8",
+   "reference_derivation": "value copied from the HEPData table"
+  },
+  {
+   "id": "G02",
+   "category": "A_data",
+   "question": "In the H1 measurement of exclusive J/psi electroproduction (H1 Collaboration, Eur. Phys. J. C 46 (2006) 585, arXiv:hep-ex/0510016; HEPData record ins694372, Table 8: Q^2 bin 2-5 GeV^2, W 40-160 GeV), what is the measured dsigma/dt in the bin 0.08 < |t| < 0.18 GeV^2?",
+   "answer": 95.1,
+   "unit": "nb/GeV^2",
+   "rel_tol": 0.01,
+   "source": "H1 Collaboration, Eur. Phys. J. C 46 (2006) 585, arXiv:hep-ex/0510016; HEPData doi:10.17182/hepdata.46134.v1/t8",
+   "reference_derivation": "value copied from the HEPData table"
+  },
+  {
+   "id": "G03",
+   "category": "A_data",
+   "question": "In the H1 measurement of exclusive J/psi electroproduction (H1 Collaboration, Eur. Phys. J. C 46 (2006) 585, arXiv:hep-ex/0510016; HEPData record ins694372, Table 8: Q^2 bin 2-5 GeV^2, W 40-160 GeV), what is the measured dsigma/dt in the bin 0.18 < |t| < 0.38 GeV^2?",
+   "answer": 40.2,
+   "unit": "nb/GeV^2",
+   "rel_tol": 0.01,
+   "source": "H1 Collaboration, Eur. Phys. J. C 46 (2006) 585, arXiv:hep-ex/0510016; HEPData doi:10.17182/hepdata.46134.v1/t8",
+   "reference_derivation": "value copied from the HEPData table"
+  },
+  {
+   "id": "G04",
+   "category": "A_data",
+   "question": "In the H1 measurement of exclusive J/psi electroproduction (H1 Collaboration, Eur. Phys. J. C 46 (2006) 585, arXiv:hep-ex/0510016; HEPData record ins694372, Table 8: Q^2 bin 2-5 GeV^2, W 40-160 GeV), what is the measured dsigma/dt in the bin 0.38 < |t| < 1.2 GeV^2?",
+   "answer": 8.04,
+   "unit": "nb/GeV^2",
+   "rel_tol": 0.01,
+   "source": "H1 Collaboration, Eur. Phys. J. C 46 (2006) 585, arXiv:hep-ex/0510016; HEPData doi:10.17182/hepdata.46134.v1/t8",
+   "reference_derivation": "value copied from the HEPData table"
+  },
+  {
+   "id": "G05",
+   "category": "A_data",
+   "question": "In the same H1 table (HEPData ins694372, Table 8), what is the total uncertainty of dsigma/dt in the bin 0 < |t| < 0.08 GeV^2, combining statistical and systematic uncertainties in quadrature?",
+   "answer": 17.2047,
+   "unit": "nb/GeV^2",
+   "rel_tol": 0.01,
+   "source": "H1 Collaboration, Eur. Phys. J. C 46 (2006) 585, arXiv:hep-ex/0510016; HEPData doi:10.17182/hepdata.46134.v1/t8",
+   "reference_derivation": "sqrt(stat^2 + sys^2) from the table"
+  },
+  {
+   "id": "G06",
+   "category": "A_data",
+   "question": "In the H1 measurement (H1 Collaboration, Eur. Phys. J. C 46 (2006) 585, arXiv:hep-ex/0510016; HEPData ins694372, Table 10: Q^2 bin 10-80 GeV^2, W 40-160 GeV), what is the measured dsigma/dt in the bin 0.0 < |t| < 0.08 GeV^2?",
+   "answer": 15.0,
+   "unit": "nb/GeV^2",
+   "rel_tol": 0.01,
+   "source": "H1 Collaboration, Eur. Phys. J. C 46 (2006) 585, arXiv:hep-ex/0510016; HEPData doi:10.17182/hepdata.46134.v1/t10",
+   "reference_derivation": "value copied from the HEPData table"
+  },
+  {
+   "id": "G07",
+   "category": "A_data",
+   "question": "In the H1 measurement (H1 Collaboration, Eur. Phys. J. C 46 (2006) 585, arXiv:hep-ex/0510016; HEPData ins694372, Table 10: Q^2 bin 10-80 GeV^2, W 40-160 GeV), what is the measured dsigma/dt in the bin 0.38 < |t| < 1.2 GeV^2?",
+   "answer": 1.36,
+   "unit": "nb/GeV^2",
+   "rel_tol": 0.01,
+   "source": "H1 Collaboration, Eur. Phys. J. C 46 (2006) 585, arXiv:hep-ex/0510016; HEPData doi:10.17182/hepdata.46134.v1/t10",
+   "reference_derivation": "value copied from the HEPData table"
+  },
+  {
+   "id": "G08",
+   "category": "A_data",
+   "question": "In the ZEUS measurement of exclusive J/psi electroproduction (ZEUS Collaboration, Nucl. Phys. B 695 (2004) 3, arXiv:hep-ex/0404008; HEPData record ins647777, Table 11, W = 90 GeV, Q^2 = 2-100 GeV^2 with mean 6.8 GeV^2), what is the measured dsigma/dt in the bin 0.0 < |t| < 0.1 GeV^2?",
+   "answer": 79.2,
+   "unit": "nb/GeV^2",
+   "rel_tol": 0.01,
+   "source": "ZEUS Collaboration, Nucl. Phys. B 695 (2004) 3, arXiv:hep-ex/0404008; HEPData doi:10.17182/hepdata.46277.v1/t11",
+   "reference_derivation": "value copied from the HEPData table"
+  },
+  {
+   "id": "G09",
+   "category": "A_data",
+   "question": "In the ZEUS measurement of exclusive J/psi electroproduction (ZEUS Collaboration, Nucl. Phys. B 695 (2004) 3, arXiv:hep-ex/0404008; HEPData record ins647777, Table 11, W = 90 GeV, Q^2 = 2-100 GeV^2 with mean 6.8 GeV^2), what is the measured dsigma/dt in the bin 0.1 < |t| < 0.2 GeV^2?",
+   "answer": 43.9,
+   "unit": "nb/GeV^2",
+   "rel_tol": 0.01,
+   "source": "ZEUS Collaboration, Nucl. Phys. B 695 (2004) 3, arXiv:hep-ex/0404008; HEPData doi:10.17182/hepdata.46277.v1/t11",
+   "reference_derivation": "value copied from the HEPData table"
+  },
+  {
+   "id": "G10",
+   "category": "A_data",
+   "question": "In the ZEUS measurement of exclusive J/psi electroproduction (ZEUS Collaboration, Nucl. Phys. B 695 (2004) 3, arXiv:hep-ex/0404008; HEPData record ins647777, Table 11, W = 90 GeV, Q^2 = 2-100 GeV^2 with mean 6.8 GeV^2), what is the measured dsigma/dt in the bin 0.2 < |t| < 0.4 GeV^2?",
+   "answer": 25.8,
+   "unit": "nb/GeV^2",
+   "rel_tol": 0.01,
+   "source": "ZEUS Collaboration, Nucl. Phys. B 695 (2004) 3, arXiv:hep-ex/0404008; HEPData doi:10.17182/hepdata.46277.v1/t11",
+   "reference_derivation": "value copied from the HEPData table"
+  },
+  {
+   "id": "G11",
+   "category": "A_data",
+   "question": "In the ZEUS measurement of exclusive J/psi electroproduction (ZEUS Collaboration, Nucl. Phys. B 695 (2004) 3, arXiv:hep-ex/0404008; HEPData record ins647777, Table 11, W = 90 GeV, Q^2 = 2-100 GeV^2 with mean 6.8 GeV^2), what is the measured dsigma/dt in the bin 0.4 < |t| < 1.0 GeV^2?",
+   "answer": 6.0,
+   "unit": "nb/GeV^2",
+   "rel_tol": 0.01,
+   "source": "ZEUS Collaboration, Nucl. Phys. B 695 (2004) 3, arXiv:hep-ex/0404008; HEPData doi:10.17182/hepdata.46277.v1/t11",
+   "reference_derivation": "value copied from the HEPData table"
+  },
+  {
+   "id": "G12",
+   "category": "A_data",
+   "question": "In the same ZEUS table (HEPData ins647777, Table 11, Q^2 = 2-100 GeV^2), what is the total uncertainty of dsigma/dt in the bin 0 < |t| < 0.1 GeV^2, with statistical and systematic uncertainties added in quadrature and the asymmetric systematic uncertainty symmetrised as the mean of its two sides?",
+   "answer": 8.043,
+   "unit": "nb/GeV^2",
+   "rel_tol": 0.01,
+   "source": "ZEUS Collaboration, Nucl. Phys. B 695 (2004) 3, arXiv:hep-ex/0404008; HEPData doi:10.17182/hepdata.46277.v1/t11",
+   "reference_derivation": "sqrt(stat^2 + ((|plus|+|minus|)/2)^2)"
+  },
+  {
+   "id": "G13",
+   "category": "B_constants",
+   "question": "What is the mass of the J/psi meson?",
+   "answer": 3.0969,
+   "unit": "GeV",
+   "rel_tol": 0.001,
+   "source": "Particle Data Group, Review of Particle Physics (pdgLive, J/psi(1S) and p listings, accessed 3 Nov 2026), https://pdglive.lbl.gov/Particle.action?node=M070",
+   "reference_derivation": "PDG: 3096.900 +- 0.006 MeV"
+  },
+  {
+   "id": "G14",
+   "category": "B_constants",
+   "question": "What is the electronic width Gamma(J/psi -> e+ e-)?",
+   "answer": 5.53,
+   "unit": "keV",
+   "rel_tol": 0.01,
+   "source": "Particle Data Group, Review of Particle Physics (pdgLive, J/psi(1S) and p listings, accessed 3 Nov 2026), https://pdglive.lbl.gov/Particle.action?node=M070",
+   "reference_derivation": "PDG: B(J/psi -> e+e-) = (5.971 +- 0.032)% times total width 92.6 +- 1.7 keV = 5.53 keV"
+  },
+  {
+   "id": "G15",
+   "category": "B_constants",
+   "question": "What is the proton mass?",
+   "answer": 0.93827,
+   "unit": "GeV",
+   "rel_tol": 0.001,
+   "source": "Particle Data Group, Review of Particle Physics (pdgLive, J/psi(1S) and p listings, accessed 3 Nov 2026), https://pdglive.lbl.gov/Particle.action?node=M070",
+   "reference_derivation": "PDG: 938.272 MeV"
+  },
+  {
+   "id": "G16",
+   "category": "B_constants",
+   "question": "In the H1 analysis of elastic J/psi production (H1 Collaboration, Eur. Phys. J. C 46 (2006) 585, arXiv:hep-ex/0510016), what is the t-slope parameter b0 at W0 = 90 GeV obtained from the two-dimensional fit to the electroproduction data (2 < Q^2 < 80 GeV^2)?",
+   "answer": 3.86,
+   "unit": "GeV^-2",
+   "rel_tol": 0.01,
+   "source": "H1 Collaboration, Eur. Phys. J. C 46 (2006) 585, arXiv:hep-ex/0510016",
+   "reference_derivation": "H1 paper, Sec. 4.4: b0 = 3.86 +- 0.13 (stat) +- 0.31 (syst) GeV^-2"
+  },
+  {
+   "id": "G17",
+   "category": "B_constants",
+   "question": "In the same H1 analysis (H1 Collaboration, Eur. Phys. J. C 46 (2006) 585, arXiv:hep-ex/0510016), what is the slope alpha' of the effective Pomeron trajectory obtained from the photoproduction data?",
+   "answer": 0.164,
+   "unit": "GeV^-2",
+   "rel_tol": 0.01,
+   "source": "H1 Collaboration, Eur. Phys. J. C 46 (2006) 585, arXiv:hep-ex/0510016",
+   "reference_derivation": "H1 paper, Sec. 4.4: alpha' = 0.164 +- 0.028 (stat) +- 0.030 (syst) GeV^-2"
+  },
+  {
+   "id": "G18",
+   "category": "C_kinematics",
+   "question": "For gamma* p -> J/psi p at W = 100 GeV and Q^2 = 3.2 GeV^2, what is Bjorken x_B? Use x_B = Q^2/(W^2 + Q^2 - m_N^2) with m_N = 0.93827 GeV.",
+   "answer": 0.00031992578843345447,
+   "unit": "dimensionless",
+   "rel_tol": 0.01,
+   "source": "kinematics; Diehl, Phys. Rept. 388 (2003) 41, arXiv:hep-ph/0307382",
+   "reference_derivation": "x_B = Q^2/(W^2 + Q^2 - m_N^2) with m_N = 0.93827 GeV"
+  },
+  {
+   "id": "G19",
+   "category": "C_kinematics",
+   "question": "For gamma* p -> J/psi p at W = 100 GeV and Q^2 = 3.2 GeV^2, what is the skewness xi? Use xi = x_B (1 + M^2/Q^2) / (2 - x_B (1 + M^2/Q^2)) with M = 3.0969 GeV and x_B = Q^2/(W^2 + Q^2 - m_N^2), m_N = 0.93827 GeV.",
+   "answer": 0.0006398002467911436,
+   "unit": "dimensionless",
+   "rel_tol": 0.01,
+   "source": "leading-power kinematics for a massive meson (derived in gpd_model_derivations, Sec. 2)",
+   "reference_derivation": "xi = x_B (1 + M^2/Q^2) / (2 - x_B (1 + M^2/Q^2)) with M = 3.0969 GeV and x_B = Q^2/(W^2 + Q^2 - m_N^2), m_N = 0.93827 GeV"
+  },
+  {
+   "id": "G20",
+   "category": "C_kinematics",
+   "question": "For gamma* p -> J/psi p at W = 100 GeV and Q^2 = 22.4 GeV^2, what is Bjorken x_B? Use x_B = Q^2/(W^2 + Q^2 - m_N^2) with m_N = 0.93827 GeV.",
+   "answer": 0.0022351899495926496,
+   "unit": "dimensionless",
+   "rel_tol": 0.01,
+   "source": "kinematics; Diehl, Phys. Rept. 388 (2003) 41, arXiv:hep-ph/0307382",
+   "reference_derivation": "x_B = Q^2/(W^2 + Q^2 - m_N^2) with m_N = 0.93827 GeV"
+  },
+  {
+   "id": "G21",
+   "category": "C_kinematics",
+   "question": "For gamma* p -> J/psi p at W = 100 GeV and Q^2 = 22.4 GeV^2, what is the skewness xi? Use xi = x_B (1 + M^2/Q^2) / (2 - x_B (1 + M^2/Q^2)) with M = 3.0969 GeV and x_B = Q^2/(W^2 + Q^2 - m_N^2), m_N = 0.93827 GeV.",
+   "answer": 0.0015986563420345343,
+   "unit": "dimensionless",
+   "rel_tol": 0.01,
+   "source": "leading-power kinematics for a massive meson (derived in gpd_model_derivations, Sec. 2)",
+   "reference_derivation": "xi = x_B (1 + M^2/Q^2) / (2 - x_B (1 + M^2/Q^2)) with M = 3.0969 GeV and x_B = Q^2/(W^2 + Q^2 - m_N^2), m_N = 0.93827 GeV"
+  },
+  {
+   "id": "G22",
+   "category": "C_kinematics",
+   "question": "For gamma* p -> J/psi p at W = 90 GeV and Q^2 = 6.8 GeV^2, what is Bjorken x_B? Use x_B = Q^2/(W^2 + Q^2 - m_N^2) with m_N = 0.93827 GeV.",
+   "answer": 0.0008388930922227164,
+   "unit": "dimensionless",
+   "rel_tol": 0.01,
+   "source": "kinematics; Diehl, Phys. Rept. 388 (2003) 41, arXiv:hep-ph/0307382",
+   "reference_derivation": "x_B = Q^2/(W^2 + Q^2 - m_N^2) with m_N = 0.93827 GeV"
+  },
+  {
+   "id": "G23",
+   "category": "C_kinematics",
+   "question": "For gamma* p -> J/psi p at W = 90 GeV and Q^2 = 6.8 GeV^2, what is the skewness xi? Use xi = x_B (1 + M^2/Q^2) / (2 - x_B (1 + M^2/Q^2)) with M = 3.0969 GeV and x_B = Q^2/(W^2 + Q^2 - m_N^2), m_N = 0.93827 GeV.",
+   "answer": 0.0010120614813899588,
+   "unit": "dimensionless",
+   "rel_tol": 0.01,
+   "source": "leading-power kinematics for a massive meson (derived in gpd_model_derivations, Sec. 2)",
+   "reference_derivation": "xi = x_B (1 + M^2/Q^2) / (2 - x_B (1 + M^2/Q^2)) with M = 3.0969 GeV and x_B = Q^2/(W^2 + Q^2 - m_N^2), m_N = 0.93827 GeV"
+  },
+  {
+   "id": "G24",
+   "category": "C_kinematics",
+   "question": "For gamma* p -> J/psi p at W = 90 GeV and Q^2 = 6.8 GeV^2, what is the minimal momentum transfer t0 = -4 xi^2 m_N^2 / (1 - xi^2)? Use xi = x_B (1 + M^2/Q^2) / (2 - x_B (1 + M^2/Q^2)) with M = 3.0969 GeV and x_B = Q^2/(W^2 + Q^2 - m_N^2), m_N = 0.93827 GeV.",
+   "answer": -3.6068650156106036e-06,
+   "unit": "GeV^2",
+   "rel_tol": 0.01,
+   "source": "Diehl, Phys. Rept. 388 (2003) 41, arXiv:hep-ph/0307382",
+   "reference_derivation": "t0 = -4 xi^2 m_N^2/(1 - xi^2)"
+  },
+  {
+   "id": "G25",
+   "category": "C_kinematics",
+   "question": "For the leading-order gluon kernel with T_LL = -32 Q/(Q^2+M^2) and T_TT = 32 M/(Q^2+M^2), what is sigma_L/sigma_T for J/psi (M = 3.0969 GeV) at Q^2 = 3.2 GeV^2?",
+   "answer": 0.33365344566243693,
+   "unit": "dimensionless",
+   "rel_tol": 0.01,
+   "source": "thesis gluon kernel: sigma_L/sigma_T = Q^2/M^2",
+   "reference_derivation": "(T_LL/T_TT)^2 = Q^2/M^2"
+  },
+  {
+   "id": "G26",
+   "category": "D_fit",
+   "question": "Compare the double-distribution gluon GPD model of Goloskokov and Kroll (profile power 2, forward gluon from their CTEQ6 fit, t-dependence exp(b t) |beta|^(-0.15 t) with b = 2.58 + 0.25 ln(M^2/(Q^2+M^2)) GeV^-2, KKMZ variant-2 E^g), leading-order J/psi cross section with mu_F^2 = Q^2 + M^2, alpha_s at (Q^2+M^2)/4, epsilon = 1 with H1 HEPData ins694372 Table 8 (Q^2 = 3.2 GeV^2, 4 |t| bins, W taken as 100 GeV), using total errors (stat and sys in quadrature, asymmetric errors symmetrised) and predictions at the bin centres, with one free normalization K that minimises chi^2 = sum (d_i - K T_i)^2/delta_i^2. What is the best-fit K?",
+   "answer": 0.32711674921122863,
+   "unit": "dimensionless",
+   "rel_tol": 0.01,
+   "source": "deterministic reference run of etac-asym + jpsi-gpd-server, 27 Oct 2026",
+   "reference_derivation": "K = sum(d T/delta^2)/sum(T^2/delta^2)"
+  },
+  {
+   "id": "G27",
+   "category": "D_fit",
+   "question": "Compare the double-distribution gluon GPD model of Goloskokov and Kroll (profile power 2, forward gluon from their CTEQ6 fit, t-dependence exp(b t) |beta|^(-0.15 t) with b = 2.58 + 0.25 ln(M^2/(Q^2+M^2)) GeV^-2, KKMZ variant-2 E^g), leading-order J/psi cross section with mu_F^2 = Q^2 + M^2, alpha_s at (Q^2+M^2)/4, epsilon = 1 with H1 HEPData ins694372 Table 8 (Q^2 = 3.2 GeV^2, 4 |t| bins, W taken as 100 GeV), using total errors (stat and sys in quadrature, asymmetric errors symmetrised) and predictions at the bin centres, with one free normalization K that minimises chi^2 = sum (d_i - K T_i)^2/delta_i^2. What is chi^2/ndf with ndf = N - 1?",
+   "answer": 12.322306992066823,
+   "unit": "dimensionless",
+   "rel_tol": 0.01,
+   "source": "deterministic reference run of etac-asym + jpsi-gpd-server, 27 Oct 2026",
+   "reference_derivation": "chi^2(K_hat)/(N-1)"
+  },
+  {
+   "id": "G28",
+   "category": "D_fit",
+   "question": "Compare the double-distribution gluon GPD model of Goloskokov and Kroll (profile power 2, forward gluon from their CTEQ6 fit, t-dependence exp(b t) |beta|^(-0.15 t) with b = 2.58 + 0.25 ln(M^2/(Q^2+M^2)) GeV^-2, KKMZ variant-2 E^g), leading-order J/psi cross section with mu_F^2 = Q^2 + M^2, alpha_s at (Q^2+M^2)/4, epsilon = 1 with H1 HEPData ins694372 Table 9 (Q^2 = 7.0 GeV^2, 4 |t| bins, W taken as 100 GeV), using total errors (stat and sys in quadrature, asymmetric errors symmetrised) and predictions at the bin centres, with one free normalization K that minimises chi^2 = sum (d_i - K T_i)^2/delta_i^2. What is the best-fit K?",
+   "answer": 0.32759638313323103,
+   "unit": "dimensionless",
+   "rel_tol": 0.01,
+   "source": "deterministic reference run of etac-asym + jpsi-gpd-server, 27 Oct 2026",
+   "reference_derivation": "K = sum(d T/delta^2)/sum(T^2/delta^2)"
+  },
+  {
+   "id": "G29",
+   "category": "D_fit",
+   "question": "Compare the double-distribution gluon GPD model of Goloskokov and Kroll (profile power 2, forward gluon from their CTEQ6 fit, t-dependence exp(b t) |beta|^(-0.15 t) with b = 2.58 + 0.25 ln(M^2/(Q^2+M^2)) GeV^-2, KKMZ variant-2 E^g), leading-order J/psi cross section with mu_F^2 = Q^2 + M^2, alpha_s at (Q^2+M^2)/4, epsilon = 1 with H1 HEPData ins694372 Table 9 (Q^2 = 7.0 GeV^2, 4 |t| bins, W taken as 100 GeV), using total errors (stat and sys in quadrature, asymmetric errors symmetrised) and predictions at the bin centres, with one free normalization K that minimises chi^2 = sum (d_i - K T_i)^2/delta_i^2. What is chi^2/ndf with ndf = N - 1?",
+   "answer": 7.0166956266462845,
+   "unit": "dimensionless",
+   "rel_tol": 0.01,
+   "source": "deterministic reference run of etac-asym + jpsi-gpd-server, 27 Oct 2026",
+   "reference_derivation": "chi^2(K_hat)/(N-1)"
+  },
+  {
+   "id": "G30",
+   "category": "D_fit",
+   "question": "Compare the double-distribution gluon GPD model of Goloskokov and Kroll (profile power 2, forward gluon from their CTEQ6 fit, t-dependence exp(b t) |beta|^(-0.15 t) with b = 2.58 + 0.25 ln(M^2/(Q^2+M^2)) GeV^-2, KKMZ variant-2 E^g), leading-order J/psi cross section with mu_F^2 = Q^2 + M^2, alpha_s at (Q^2+M^2)/4, epsilon = 1 with H1 HEPData ins694372 Table 10 (Q^2 = 22.4 GeV^2, 4 |t| bins, W taken as 100 GeV), using total errors (stat and sys in quadrature, asymmetric errors symmetrised) and predictions at the bin centres, with one free normalization K that minimises chi^2 = sum (d_i - K T_i)^2/delta_i^2. What is the best-fit K?",
+   "answer": 0.5626062380481953,
+   "unit": "dimensionless",
+   "rel_tol": 0.01,
+   "source": "deterministic reference run of etac-asym + jpsi-gpd-server, 27 Oct 2026",
+   "reference_derivation": "K = sum(d T/delta^2)/sum(T^2/delta^2)"
+  },
+  {
+   "id": "G31",
+   "category": "D_fit",
+   "question": "Compare the double-distribution gluon GPD model of Goloskokov and Kroll (profile power 2, forward gluon from their CTEQ6 fit, t-dependence exp(b t) |beta|^(-0.15 t) with b = 2.58 + 0.25 ln(M^2/(Q^2+M^2)) GeV^-2, KKMZ variant-2 E^g), leading-order J/psi cross section with mu_F^2 = Q^2 + M^2, alpha_s at (Q^2+M^2)/4, epsilon = 1 with H1 HEPData ins694372 Table 10 (Q^2 = 22.4 GeV^2, 4 |t| bins, W taken as 100 GeV), using total errors (stat and sys in quadrature, asymmetric errors symmetrised) and predictions at the bin centres, with one free normalization K that minimises chi^2 = sum (d_i - K T_i)^2/delta_i^2. What is chi^2/ndf with ndf = N - 1?",
+   "answer": 5.552908802601519,
+   "unit": "dimensionless",
+   "rel_tol": 0.01,
+   "source": "deterministic reference run of etac-asym + jpsi-gpd-server, 27 Oct 2026",
+   "reference_derivation": "chi^2(K_hat)/(N-1)"
+  },
+  {
+   "id": "G32",
+   "category": "D_fit",
+   "question": "Compare the double-distribution gluon GPD model of Goloskokov and Kroll (profile power 2, forward gluon from their CTEQ6 fit, t-dependence exp(b t) |beta|^(-0.15 t) with b = 2.58 + 0.25 ln(M^2/(Q^2+M^2)) GeV^-2, KKMZ variant-2 E^g), leading-order J/psi cross section with mu_F^2 = Q^2 + M^2, alpha_s at (Q^2+M^2)/4, epsilon = 1 with ZEUS HEPData ins647777 Table 11 (W = 90 GeV, 16 points in four Q^2 selections), using total errors (stat and sys in quadrature, asymmetric errors symmetrised) and predictions at the bin centres, with one free normalization K that minimises chi^2 = sum (d_i - K T_i)^2/delta_i^2. What is the best-fit K?",
+   "answer": 0.531771796601108,
+   "unit": "dimensionless",
+   "rel_tol": 0.01,
+   "source": "deterministic reference run of etac-asym + jpsi-gpd-server, 27 Oct 2026",
+   "reference_derivation": "K = sum(d T/delta^2)/sum(T^2/delta^2)"
+  },
+  {
+   "id": "G33",
+   "category": "D_fit",
+   "question": "Compare the double-distribution gluon GPD model of Goloskokov and Kroll (profile power 2, forward gluon from their CTEQ6 fit, t-dependence exp(b t) |beta|^(-0.15 t) with b = 2.58 + 0.25 ln(M^2/(Q^2+M^2)) GeV^-2, KKMZ variant-2 E^g), leading-order J/psi cross section with mu_F^2 = Q^2 + M^2, alpha_s at (Q^2+M^2)/4, epsilon = 1 with ZEUS HEPData ins647777 Table 11 (W = 90 GeV, 16 points in four Q^2 selections), using total errors (stat and sys in quadrature, asymmetric errors symmetrised) and predictions at the bin centres, with one free normalization K that minimises chi^2 = sum (d_i - K T_i)^2/delta_i^2. What is chi^2/ndf with ndf = N - 1?",
+   "answer": 10.701996950760927,
+   "unit": "dimensionless",
+   "rel_tol": 0.01,
+   "source": "deterministic reference run of etac-asym + jpsi-gpd-server, 27 Oct 2026",
+   "reference_derivation": "chi^2(K_hat)/(N-1)"
+  },
+  {
+   "id": "G34",
+   "category": "E_prediction",
+   "question": "Using the double-distribution gluon GPD model of Goloskokov and Kroll (profile power 2, forward gluon from their CTEQ6 fit, t-dependence exp(b t) |beta|^(-0.15 t) with b = 2.58 + 0.25 ln(M^2/(Q^2+M^2)) GeV^-2, KKMZ variant-2 E^g), leading-order J/psi cross section with mu_F^2 = Q^2 + M^2, alpha_s at (Q^2+M^2)/4, epsilon = 1, what is the predicted dsigma/dt at W = 100 GeV, Q^2 = 3.2 GeV^2, |t| = 0.04 GeV^2?",
+   "answer": 451.80062831314433,
+   "unit": "nb/GeV^2",
+   "rel_tol": 0.01,
+   "source": "deterministic reference run of etac-asym, 27 Oct 2026",
+   "reference_derivation": "jpsi.predict(model='dd')"
+  },
+  {
+   "id": "G35",
+   "category": "E_prediction",
+   "question": "Using the same model but with the reciprocal-Gamma t-profile exp[t(0.15 ln(1/x) + b)] e^{-gamma_E z}/Gamma(1+z), z = 0.15 |t| ln(1/x), and Shuvaev (minimal conformal) skewness instead of the double distribution, what is the predicted dsigma/dt at W = 100 GeV, Q^2 = 3.2 GeV^2, |t| = 0.04 GeV^2?",
+   "answer": 457.58948764671817,
+   "unit": "nb/GeV^2",
+   "rel_tol": 0.01,
+   "source": "deterministic reference run of etac-asym, 27 Oct 2026",
+   "reference_derivation": "jpsi.predict(model='ours')"
+  },
+  {
+   "id": "G36",
+   "category": "E_prediction",
+   "question": "For the Goloskokov-Kroll forward gluon H^g(x,0,0) = x g(x) at mu^2 = Q^2 + M^2 with W = 90 GeV and Q^2 = 3.2 GeV^2 (xi = 7.9e-4), what is the Shuvaev skewness ratio R_g = H^g(xi,xi)/H^g(2 xi,0) in the minimal conformal model?",
+   "answer": 1.1755,
+   "unit": "dimensionless",
+   "rel_tol": 0.01,
+   "source": "deterministic reference run of etac-asym; cf. Shuvaev et al., PRD 60 (1999) 014015, arXiv:hep-ph/9902410",
+   "reference_derivation": "MinimalConformal.gpd(xi, xi)/H(2 xi); analytic formula with local power 0.193 gives 1.1786"
+  }
+ ]
+}
