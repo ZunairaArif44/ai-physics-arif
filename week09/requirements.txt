@@ -1,0 +1,12 @@
+# Homework 9 (install inside the Week 7 environment):  pip install -r requirements.txt
+requests>=2.31
+pyyaml>=6.0
+tenacity>=8.2
+pandas>=2.0
+pyarrow>=14
+numpy
+scipy
+matplotlib
+jupyter
+anthropic          # only for section 6b of the lab notebook (AI pipeline run)
+python-dotenv      # reads ANTHROPIC_API_KEY from a git-ignored .env file
