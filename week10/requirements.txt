@@ -1,0 +1,12 @@
+# Python packages for the week10 pipeline (minimum versions; the exact versions of each run
+# are recorded in results/result_manifest_arif.json and in the run_start entry of the JSON log)
+requests>=2.31
+pyyaml>=6.0
+tenacity>=8.2
+pandas>=2.0
+pyarrow>=14
+numpy>=1.26
+matplotlib>=3.8
+python-json-logger>=2.0
+anthropic>=0.40        # only for --agent live
+python-dotenv>=1.0     # only for --agent live (reads the git-ignored .env file)

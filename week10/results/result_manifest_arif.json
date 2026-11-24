@@ -1,0 +1,56 @@
+{
+  "result": "AI pipeline (Claude + data-pipeline tools) vs Claude alone on 20 gold items of the Week 8 set",
+  "reproduce": {
+    "make": "make result",
+    "python": "python run_result_arif.py"
+  },
+  "produced_by": {
+    "run_id": "20261124T215606Z_live",
+    "log_file": "logs/run_20261124T215606Z_live.jsonl",
+    "command": "python run_result_arif.py --agent live"
+  },
+  "scores": {
+    "claude_alone_passed": 4,
+    "claude_alone_unanswered": 16,
+    "ai_pipeline_passed": 20,
+    "ai_pipeline_unanswered": 0,
+    "pipeline_alone_passed": 20,
+    "items": 20
+  },
+  "agent": {
+    "mode": "live",
+    "model": "claude-sonnet-5-5",
+    "answers_date": "2026-11-24 21:57",
+    "settings": {
+      "max_tokens": 1024,
+      "thinking": {
+        "type": "between_tools"
+      },
+      "output_config": {
+        "effort": "medium"
+      },
+      "temperature": "not settable: claude-sonnet-5-5 returns HTTP 400 for temperature/top_p/top_k"
+    },
+    "replay_check": null
+  },
+  "seeds": {
+    "random": 42,
+    "numpy": 42
+  },
+  "outputs": {
+    "baseline_comparison_arif.png": "c3fcca21c0a3bfb3f3d45e4e836fbb9ab59bcb80f61baa53aa1ada7991a64641",
+    "baseline_comparison_arif.csv": "7df88d3d596020b88594a9cb0ff93fe01c14dbd39d7c1205a3d44ce4c9090354"
+  },
+  "pipeline_tables": {
+    "dsigma_dt": "414f118f1a00ac1c3a1db26dae0608e7abc371aa744f346539491c596c15d210",
+    "published_slopes": "8a7ac3ac5683b925510d038ee5c5bec865090093352cffe51c0c648cf6ee7118",
+    "publications": "0032f817cd6f22db468793af7b8918149e7eb981b3b0e2c1e2b9712acbd0a02e"
+  },
+  "versions": {
+    "python": "3.14.7",
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "matplotlib": "3.11.2",
+    "pipeline": "1.1.0"
+  }
+}
