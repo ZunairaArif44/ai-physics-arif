@@ -12,8 +12,21 @@ A Claude agent fits the H1 and ZEUS exclusive J/ψ electroproduction data only t
 | `week07` | MCP server `jpsi-gpd-server`: HEPData access, GPD predictions, χ² comparison (tests, design document) |
 | `week08` | evaluation protocol, architecture diagram, annotated bibliography, Claude-alone baseline on a 36-item gold set |
 | `week09` | **data pipeline** (HEPData and INSPIRE, SQLite cache, retries, provenance), lab notebook with first results |
+| `week10` | **observability and reproducibility**: JSON logging of every tool call, seeds and model settings (`REPRODUCIBILITY.md`), bug log (`BUG_LOG.md`), and the committed key result |
 
-## Run the data pipeline
+## Key result (reproduce with one command)
+
+The AI pipeline (Claude + my data-pipeline tools) against Claude alone on 20 items of my gold set:
+
+```bash
+cd week10
+pip install -r requirements.txt
+make result                 # or: python run_result_arif.py
+```
+
+The figure, the table and the JSON log of the run are in `week10/results/` and `week10/logs/`. No API key or network is needed. See `week10/README.md`.
+
+## Run the Week 9 data pipeline and lab notebook
 
 See `week09/README.md`. In short, using the Python environment from `week07`:
 
