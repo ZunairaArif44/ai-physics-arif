@@ -1,0 +1,41 @@
+% limitations_arif.tex -- Homework 12, Step 4: limitations section
+% Zunaira Arif, University of Manitoba. Generative AI in Physics Research.
+% Compile with RevTeX 4.2 (e.g. on Overleaf): pdflatex limitations_arif.tex (twice)
+\documentclass[aps,prd,twocolumn,superscriptaddress,nofootinbib]{revtex4-2}
+\usepackage{amsmath}
+\usepackage{hyperref}
+
+\begin{document}
+
+\title{Limitations: a tool-grounded Claude agent for gluon-GPD tests on HERA $J/\psi$ data}
+\author{Zunaira Arif}
+\affiliation{Department of Physics and Astronomy, University of Manitoba, Winnipeg, Canada}
+\date{December 8, 2026}
+\maketitle
+
+\section{Limitations}
+\label{sec:limitations}
+
+\paragraph*{1. The evaluation is too small to certify the agent.}
+The AI pipeline passed all 20 evaluated items, but 20 items cannot show a small error rate. With zero failures in $n$ items, the Clopper--Pearson $95\%$ lower bound on the pass rate is
+\begin{equation}
+p_{\rm low}=\left(\frac{\alpha}{2}\right)^{1/n},\qquad \alpha=0.05,
+\label{eq:plow}
+\end{equation}
+which is $83.2\%$ for $n=20$ and $90.3\%$ for the full gold set of $n=36$. My protocol's threshold of $95\%$ therefore cannot be demonstrated by any perfect score on fewer than 72 items. Each item was also answered only once, and the default result replays recorded answers. Because \texttt{claude-sonnet-5-5} does not accept a sampling temperature, a new live run can differ, and the run-to-run spread is unmeasured. The 16 items on constants, GPD fits and predictions have not been scored at all. \emph{To overcome this:} score all 36 items, extend the gold set to at least 72 items, and repeat every item in at least five independent live runs, reporting the pass rate with its run-to-run spread.
+
+\paragraph*{2. The leading-order GPD model does not describe the data.}
+This limitation is in the physics, not the AI, but it limits what the agent can conclude. With one free normalization $\hat K$ per table, the predicted $|t|$-shape fails the criterion $\chi^2/\mathrm{ndf}\le2$ on every table when the Goloskokov--Kroll slope parameter is used ($\chi^2/\mathrm{ndf}=5.6$--$16.3$)~\cite{GK:2008}. With the trial value $B=0.86$~GeV$^{-2}$, only 3 of 8 model--table combinations pass. The normalization is wrong by a factor 2 to 5 ($\hat K=0.21$--$0.56$) and depends on $Q^2$. The prediction is also evaluated at bin centres rather than averaged over wide bins, the H1 energy is fixed at $W=100$~GeV, and correlated uncertainties are ignored. \emph{To overcome this:} fit $B$ and $\alpha'$ instead of setting them; use bin-averaged predictions and the full covariance; and replace the leading-order kernel by the next-to-leading-order one, whose corrections are known to be large for $J/\psi$~\cite{Ivanov:2004}.
+
+\paragraph*{3. The agent reproduces my code; it cannot check it.}
+The gold values for fits and predictions come from a run of my own tested code, and the agent's tools call the same code. A pass therefore shows that the agent transmits the numbers correctly, not that the numbers are right. Kapoor and Narayanan found data leakage and related errors in at least 294 papers across 17 fields of machine-learning-based science, and showed that such errors are invisible to readers of the papers~\cite{Kapoor:2023}. My pipeline had a comparable silent error: for 33 W-binned points, the missing $|t|$ bin centre was replaced by the bin midpoint without any log entry, until a cross-check during the logging work exposed it. \emph{To overcome this:} validate the code against published predictions (for example the $t=0$ limit of Ryskin \emph{et al.}~\cite{Ryskin:1997}, which my cross section already reproduces), keep the logs and provenance records in the repository, and have a second person audit the pipeline. The record of irreproducible AI research~\cite{Hutson:2018} is why these controls belong to the result itself.
+
+\begin{thebibliography}{9}
+\bibitem{GK:2008} S.~V.~Goloskokov and P.~Kroll, Eur.\ Phys.\ J.\ C \textbf{53}, 367 (2008), \href{https://arxiv.org/abs/0708.3569}{arXiv:0708.3569}.
+\bibitem{Ivanov:2004} D.~Yu.~Ivanov, A.~Sch\"afer, L.~Szymanowski and G.~Krasnikov, Eur.\ Phys.\ J.\ C \textbf{34}, 297 (2004), \href{https://arxiv.org/abs/hep-ph/0401131}{arXiv:hep-ph/0401131}.
+\bibitem{Kapoor:2023} S.~Kapoor and A.~Narayanan, Patterns \textbf{4}, 100804 (2023), \href{https://arxiv.org/abs/2207.07048}{arXiv:2207.07048}.
+\bibitem{Ryskin:1997} M.~G.~Ryskin, R.~G.~Roberts, A.~D.~Martin and E.~M.~Levin, Z.\ Phys.\ C \textbf{76}, 231 (1997), \href{https://arxiv.org/abs/hep-ph/9511228}{arXiv:hep-ph/9511228}.
+\bibitem{Hutson:2018} M.~Hutson, Science \textbf{359}, 725 (2018), \href{https://doi.org/10.1126/science.359.6377.725}{doi:10.1126/science.359.6377.725}.
+\end{thebibliography}
+
+\end{document}
