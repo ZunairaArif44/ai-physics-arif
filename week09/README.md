@@ -54,15 +54,19 @@ Units are normalized to nb/GeV², GeV and GeV²; pb, μb and MeV are converted. 
 
 ## How to run (Mac, Terminal)
 
-I use the Python environment created in Week 7. Paste one line at a time:
+Starting from nothing, with Python 3.13 or 3.14. Paste one line at a time:
 
 ```bash
-cd ~/Downloads/week07
+cd ~/Downloads
+git clone https://github.com/ZunairaArif44/ai-physics-arif.git
+cd ai-physics-arif/week09
+python3 -m venv .venv
 source .venv/bin/activate
-cd ../week09
 pip install -r requirements.txt
 python data_pipeline_arif.py
 ```
+
+You will see about 17 `MISSING` warnings and the line "missing fields logged: 17". This is normal: they are the published bins without a |t| centre or a mean W (see "Missing or null fields" above), not an error.
 
 The first run downloads the 4 sources (cache MISS). Later runs use `cache_arif.sqlite` (cache HIT) and make no API call. The other modes:
 
