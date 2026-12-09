@@ -11,12 +11,18 @@ My course project tests leading-order gluon-GPD models on HERA exclusive J/ψ el
 
 ## Reproduce the key result (one command)
 
-From a fresh clone, in this folder:
+From a fresh clone, with Python 3.13 or 3.14 (tested with 3.14.7). The `make` commands work only inside this `week10/` folder, where the `Makefile` is:
 
 ```bash
+git clone https://github.com/ZunairaArif44/ai-physics-arif.git
+cd ai-physics-arif/week10
+python3 -m venv .venv
+source .venv/bin/activate
 pip install -r requirements.txt
-make result                      # or, without make:  python run_result_arif.py
+make reproduce                   # same as: make result   (or, without make: python run_result_arif.py)
 ```
+
+Expected output: Claude alone passes 4 of 20 items and the AI pipeline 20 of 20 (`results/RESULT_arif.md`).
 
 This needs **no API key and no network**: the data come from the committed SQLite cache, and the agent's answers from the committed `ai_pipeline_responses_arif.json`. It writes:
 
@@ -34,7 +40,7 @@ To check that two runs give identical output:
 make check                       # or: python check_reproducible_arif.py
 ```
 
-To ask Claude again (needs `ANTHROPIC_API_KEY` in a git-ignored `.env` file):
+To ask Claude again (needs `ANTHROPIC_API_KEY` in a git-ignored `.env` file; copy `.env.example` to `.env` and paste your key from console.anthropic.com → API keys):
 
 ```bash
 make agent                       # or: python run_result_arif.py --agent live
@@ -50,7 +56,7 @@ make agent                       # or: python run_result_arif.py --agent live
 
 An answer passes if it lies within 1 % of the gold value.
 
-**The scores** are in [`results/RESULT_arif.md`](results/RESULT_arif.md), which the run writes. That file also names the JSON log of the run that produced the committed figure. Claude alone passed 4 of 20 items. It could not see the HEPData tables, so all 12 data items went unanswered.
+**The scores** are in [`results/RESULT_arif.md`](results/RESULT_arif.md), which the run writes. That file also names the JSON log of the run that produced the committed figure. Claude alone passed 4 of 20 items. It could not see the HEPData tables, so all 12 data items went unanswered. The Week 8 baseline was run with `max_tokens=400`, while the AI pipeline uses 1024: four multi-step kinematics answers (G19, G21, G23, G24) were cut off by that limit before giving a final value. Even if all four had passed, Claude alone would score 8 of 20, still far below 20 of 20.
 
 ## Structured JSON logging
 
