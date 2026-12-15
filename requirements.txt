@@ -1,0 +1,2 @@
+# Final project (week10/): the packages needed by "make reproduce".
+-r week10/requirements.txt

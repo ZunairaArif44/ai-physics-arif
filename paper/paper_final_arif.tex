@@ -1,0 +1,214 @@
+% paper_final_arif.tex -- final project paper, Generative AI in Physics Research
+% Zunaira Arif, University of Manitoba
+% Compile:  pdflatex paper_final_arif.tex  (twice, for the references)
+% Figure:   results_fig1_arif.pdf, made by week10/make_results_fig1_arif.py (make reproduce)
+\documentclass[aps,prd,twocolumn,superscriptaddress,nofootinbib,floatfix]{revtex4-2}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\begin{document}
+
+\title{Can a language-model agent be trusted with gluon GPDs?\\
+A tool-grounded test on HERA exclusive $J/\psi$ electroproduction}
+
+\author{Zunaira Arif}
+\email{arifz@myumanitoba.ca}
+\affiliation{Department of Physics and Astronomy, University of Manitoba, Winnipeg, Manitoba, Canada}
+
+\date{December 14, 2026}
+
+\begin{abstract}
+Large language models produce fluent numerical answers whether or not those answers are grounded in data, which makes them risky in quantitative physics. I test whether a Claude agent (\texttt{claude-sonnet-5-5}) can be trusted to retrieve and compute the quantities needed to confront gluon generalized parton distributions (GPDs) with HERA exclusive $J/\psi$ electroproduction data, if it may use only tested tools built on the published H1 and ZEUS tables. On 20 pre-registered gold items (12 measured cross sections and 8 kinematic quantities), the tool-grounded agent passes all 20 within $1\%$, a pass rate of $100\%$ with a $95\%$ confidence interval of $[83.2,100]\%$; the same model without tools passes $4/20$ [$5.7$--$43.7\%$], a significant difference ($p=1.5\times10^{-7}$). Exponential fits to the retrieved H1 spectra give a $|t|$-slope $b=3.94\pm0.26$~GeV$^{-2}$, within $0.3\sigma$ of H1's own published slopes. A leading-order gluon-GPD model describes the $|t|$-shape only with a refitted slope parameter and overshoots the normalization by a factor of 2--5. The results are reproducible with one command, offline. The study shows that trust comes from the tools and the record of every call, not from the model; it also shows that the agent transmits numbers faithfully but cannot check the code that produces them.
+\end{abstract}
+
+\maketitle
+
+% ---------------------------------------------------------------------------
+\section{Introduction}
+\label{sec:intro}
+
+Generalized parton distributions describe how partons are distributed in both longitudinal momentum and transverse position inside the proton~\cite{Diehl:2003}. The gluon GPDs $H^g$ and $E^g$ are probed most directly in exclusive heavy-vector-meson production, $\gamma^*p\to J/\psi\,p$, where at leading order the $c\bar c$ pair couples to two $t$-channel gluons~\cite{Ryskin:1997,Ivanov:2004}. The HERA measurements by H1~\cite{H1:2006} and ZEUS~\cite{ZEUS:2004} cover the small-$x$ region, with skewness $\xi\approx6\times10^{-4}$--$2\times10^{-3}$, where the gluon density dominates. My thesis uses the same $H^g$ and $E^g$ to predict weak neutral-current $\eta_c$ production through $Z$ exchange at the future Electron-Ion Collider, so the gluon-GPD model must first be tested on these data.
+
+Language models are now used to write analysis code, retrieve data and report numbers. Their failure mode is particularly dangerous in this setting: a plausible but invented cross section, fed into a fit, propagates silently into every later prediction. More broadly, machine-learning-based science has a documented reproducibility problem, from unshared code~\cite{Hutson:2018} to data leakage that is invisible to readers of the papers~\cite{Kapoor:2023}.
+
+This paper asks one question: \emph{can a language-model agent be trusted to produce the numbers needed for a gluon-GPD analysis, if it may use only tested tools built on the published data, and can every one of its numbers be checked?} I compare the agent with and without tools on a gold set fixed in advance, interpret each quantity it returns, use its output for a physics comparison with the literature, and report the reproducibility controls and audits that make the result checkable.
+
+% ---------------------------------------------------------------------------
+\section{Methods}
+\label{sec:methods}
+
+\subsection{Data and pipeline}
+
+The data are the H1 tables of HEPData record ins694372~\cite{H1:2006} and the ZEUS tables of record ins647777~\cite{ZEUS:2004}: $d\sigma/dt$ in $|t|$ bins at fixed $Q^2$ (H1 Tables~8--10 at $Q^2=3.2$, $7.0$ and $22.4$~GeV$^2$, $40<W<160$~GeV; ZEUS Table~11 at $W=90$~GeV for four $Q^2$ selections) and in $W$ bins (H1 Table~12, ZEUS Tables~13--16), 61 points in total, plus the $|t|$-slopes that H1 published (Table~13). A Python pipeline (\texttt{data\_pipeline\_arif.py}) downloads each record with retries and a local cache, normalizes all tables to one schema, and writes a provenance file recording the record version, table DOIs, access time and the SHA-256 hash of every raw response and every normalized table. Where HEPData gives only a bin range, the pipeline uses the midpoint and logs the missing field.
+
+\subsection{Tools and agent}
+
+The agent is Claude Sonnet~5.5 (\texttt{claude-sonnet-5-5}) called through the Anthropic API. It may answer only through two tools that wrap the pipeline: \texttt{get\_dsigma\_dt} returns a measured value with its uncertainties, table and bin, and \texttt{compute\_kinematics} returns $x_B$, $\xi$, $t_0$ and $\sigma_L/\sigma_T$ for given $W$ and $Q^2$. Every model call and tool call is written to a structured JSON log with its inputs, an output summary, timing and a SHA-256 hash of the output. Because this model rejects the sampling parameters (\texttt{temperature}, \texttt{top\_p}, \texttt{top\_k}), the settings that can be fixed (model ID, thinking mode, effort, \texttt{max\_tokens}, system prompt) are pinned and recorded, and each live answer is saved and replayed in the default run.
+
+\subsection{Gold set and metric}
+
+A 36-item gold set was written before the agent existed, with every answer taken from HEPData or recomputed from a stated formula. This paper scores the 20 items of categories A (12 measured cross sections) and C (8 kinematic quantities). The remaining 16 items (constants, GPD fits and GPD predictions) were not scored: the AI evaluation does \emph{not} test the GPD models. Those models were confronted with the data directly by my own code (Secs.~\ref{sec:model} and \ref{sec:modelres}). An answer $a$ to an item with gold value $g$ passes if
+\begin{equation}
+|a-g|\le\tau\,|g|,\qquad \tau=1\%.
+\label{eq:pass}
+\end{equation}
+The tolerance is stricter than the data: the most precise point has a total uncertainty of $8.5\%$, so a $1\%$ error shifts any point by at most $0.12\sigma$. Pass rates are quoted with Clopper--Pearson $95\%$ intervals~\cite{ClopperPearson}, and the two conditions are compared with a two-sided Fisher exact test.
+
+\subsection{Baselines}
+
+Two non-AI or less-AI references are used. \emph{Claude alone} is the same model, asked the same 20 questions with no tools (Week~8 baseline, \texttt{max\_tokens}$=400$). \emph{Pipeline alone} answers the same items directly with my code, with no language model; it separates errors of the agent (wrong table, bin or kinematics) from errors of the pipeline.
+
+\subsection{Physics model and fits}
+\label{sec:model}
+
+My leading-order gluon-GPD code predicts $d\sigma/dt$ from $H^g$ and $E^g$ through the convolution $\mathcal H^g(\xi,t)$ and the combination $W_V$. Both models start from the forward gluon of Goloskokov and Kroll (GK)~\cite{GK:2008},
+\begin{equation}
+H^g(x,0,0;\mu^2)=x^{-\delta_g}(1-x)^5\sum_{k=0}^{3}c_k\,x^{k/2},
+\label{eq:fwd}
+\end{equation}
+with $\mu^2=Q^2+M^2$ and the scale-dependent $\delta_g$ and $c_k$ of Ref.~\cite{GK:2008}. My model (``ours'') gives the forward function the $t$-dependence
+\begin{align}
+H^g(x,0,t)&=H^g(x,0,0)\,e^{\,t[\alpha'\ln(1/x)+B]}\,R(z),\nonumber\\
+R(z)&=\frac{e^{-\gamma_E z}}{\Gamma(1+z)},
+\label{eq:ours}
+\end{align}
+with $z=\alpha'|t|\ln(1/x)\ge0$, and builds the skewness by the Shuvaev (minimal conformal) prescription~\cite{Shuvaev:1999}: the conformal moments are $\xi$-independent and equal to the forward Mellin moments at each $t$,
+\begin{equation}
+\mathcal O_j(\xi,t)=\mathcal O_j(0,t)=\int_0^1dx\,x^{\,j-1}H^g(x,0,t),
+\label{eq:shuvaev}
+\end{equation}
+from which $H^g(x,\xi,t)$ is rebuilt by a Mellin--Barnes integral. The reference model (``DD'') is Radyushkin's double distribution~\cite{Radyushkin:1997} with profile power $n=2$ and forward function $f(\beta,t)=e^{Bt}|\beta|^{-\alpha't}H^g(|\beta|,0,0)$. Both use $\alpha'=0.15$~GeV$^{-2}$ and a slope parameter $B$, set either to the GK value fitted to light vector mesons or to a trial value $B=0.86$~GeV$^{-2}$. Because the leading-order normalization is uncertain, one free factor $K$ is fitted per table,
+\begin{equation}
+\chi^2(K)=\sum_i\frac{(d_i-K\,T_i)^2}{\delta_i^2},\qquad \delta_i=\sqrt{\delta_{{\rm stat},i}^2+\delta_{{\rm sys},i}^2},
+\label{eq:chi2}
+\end{equation}
+so that the criterion $\chi^2/\mathrm{ndf}\le2$ tests the shape. Independently of any model, the slope $b$ of each $Q^2$ bin is obtained from a weighted fit of
+\begin{equation}
+\frac{d\sigma}{dt}=A\,e^{-b|t|}
+\label{eq:slope}
+\end{equation}
+with the same errors; correlations and normalization uncertainties are ignored in both fits.
+
+\subsection{Reproducibility}
+
+Seeds and \texttt{PYTHONHASHSEED} are fixed. From a fresh clone, \texttt{pip install -r requirements.txt} followed by \texttt{make reproduce} rebuilds the key result, the slope fits and Fig.~\ref{fig:results} offline in under ten seconds; \texttt{make check} runs the result twice and compares all output hashes with each other and with the committed files.
+
+% ---------------------------------------------------------------------------
+\section{Results}
+\label{sec:results}
+
+\subsection{Agent accuracy}
+
+The AI pipeline passes all 20 items: $100\%$, $95\%$ interval $[83.2,\,100]\%$. Claude alone passes 4 of 20: $20\%$, $[5.7,\,43.7]\%$. The difference is significant ($p=1.5\times10^{-7}$). Figure~\ref{fig:results}(a) splits the rates by category: Claude alone returned no usable value for any measured cross section ($0/12$, $[0,26.5]\%$) and passed 4 of 8 kinematic items ($[15.7,84.3]\%$), while the pipeline alone also passes 20/20. The width of the AI pipeline's interval reflects the small number of items, not any observed error. Two runs of the reproduction check give identical SHA-256 hashes for the result table and the three normalized data tables.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{results_fig1_arif.pdf}
+\caption{(a)~Gold-set pass rates of Claude alone (no tools) and of the AI pipeline (the same model with my data-pipeline tools), with Clopper--Pearson $95\%$ intervals; an answer passes within $1\%$ of the gold value, Eq.~(\ref{eq:pass}). (b)~H1 $d\sigma/dt$ at $Q^2=3.2$~GeV$^2$ (Table~8 of Ref.~\cite{H1:2006}; total errors; horizontal bars show the bin widths) compared with the leading-order DD and ``ours'' gluon-GPD predictions at $B=0.86$~GeV$^{-2}$, each scaled by its fitted normalization $\hat K$, Eq.~(\ref{eq:chi2}). Made by \texttt{week10/make\_results\_fig1\_arif.py} through \texttt{make reproduce}.}
+\label{fig:results}
+\end{figure*}
+
+\subsection{Physical meaning of the AI-generated quantities}
+
+Every number the agent reports is one of the following.
+\begin{itemize}
+\item $d\sigma/dt$ (nb/GeV$^2$): the differential cross section for $\gamma^*p\to J/\psi\,p$ in a bin of the squared momentum transfer $t$ to the proton, returned with its statistical and systematic errors, e.g.\ $107\pm14\pm10$~nb/GeV$^2$ for $0<|t|<0.08$~GeV$^2$ at $Q^2=3.2$~GeV$^2$. Through a Fourier transform, its $|t|$-dependence measures the transverse size of the gluon distribution in the proton.
+\item Bjorken $x_B$ and the skewness $\xi$ (dimensionless),
+\begin{equation}
+x_B=\frac{Q^2}{W^2+Q^2-m_N^2},\qquad
+\xi=\frac{x_B\left(1+M^2/Q^2\right)}{2-x_B\left(1+M^2/Q^2\right)},
+\label{eq:kin}
+\end{equation}
+with $M=3.097$~GeV. The two exchanged gluons carry plus-momentum fractions $x\pm\xi$ of the average proton momentum, so $\xi$ fixes the small-$x$ region probed: $\xi=6.4\times10^{-4}$ at $W=100$~GeV and $Q^2=3.2$~GeV$^2$. These values are exact for the stated $W$ and $Q^2$; as descriptions of a data bin, their uncertainty is the bin width, which is large: across H1's range $40<W<160$~GeV, $\xi$ varies by a factor of about 16.
+\item $t_0=-4\xi^2m_N^2/(1-\xi^2)$ (GeV$^2$): the smallest kinematically allowed $|t|$, $-3.6\times10^{-6}$~GeV$^2$ at $W=90$~GeV and $Q^2=6.8$~GeV$^2$. It is negligible against the bin widths, so $|t|$ measures the transverse momentum transfer $\Delta_\perp^2$.
+\item $\sigma_L/\sigma_T=Q^2/M^2$ (dimensionless): the ratio of longitudinal to transverse virtual-photon cross sections in my leading-order kernel, $0.33$ at $Q^2=3.2$~GeV$^2$. It is a model value, not a measurement.
+\end{itemize}
+
+\subsection{Comparison with the literature: the $|t|$-slope}
+
+Table~\ref{tab:slopes} lists the slopes from Eq.~(\ref{eq:slope}) for the seven $Q^2$-binned spectra the agent retrieves. The three H1 bins give a weighted mean $b=3.94\pm0.26$~GeV$^{-2}$. H1 published its own slopes in the same record: $3.77\pm0.47$, $3.79\pm0.43$ and $3.84\pm0.56$~GeV$^{-2}$ at $W=57$, $98$ and $140$~GeV (statistical and systematic errors in quadrature). My value agrees with each within $0.3\sigma$. The ZEUS spectra give a steeper mean, $b=4.79\pm0.15$~GeV$^{-2}$. With four points per spectrum, $|t|$ taken at bin centres, and a different $W$ and $|t|$ binning, this difference should not be read as a disagreement between the experiments.
+
+\begin{table}[t]
+\caption{$|t|$-slopes from weighted fits of Eq.~(\ref{eq:slope}) (four points each; errors scaled by $\sqrt{\chi^2/\mathrm{ndf}}$ when it exceeds 1). Made by \texttt{week10/fit\_slopes\_arif.py}.}
+\label{tab:slopes}
+\begin{ruledtabular}
+\begin{tabular}{llccc}
+Experiment & Table & $Q^2$ (GeV$^2$) & $b$ (GeV$^{-2}$) & $\chi^2/\mathrm{ndf}$\\
+\hline
+H1   & 8  & 3.2  & $4.17\pm0.33$ & 0.91\\
+H1   & 9  & 7.0  & $3.57\pm0.81$ & 2.85\\
+H1   & 10 & 22.4 & $3.56\pm0.49$ & 0.74\\
+ZEUS & 11 & 3.1  & $4.94\pm0.34$ & 0.21\\
+ZEUS & 11 & 6.8  & $4.76\pm0.24$ & 0.72\\
+ZEUS & 11 & 6.8$^{a}$ & $4.44\pm0.32$ & 0.53\\
+ZEUS & 11 & 16.0 & $5.12\pm0.36$ & 0.50\\
+\end{tabular}
+\end{ruledtabular}
+\begin{flushleft}\footnotesize $^{a}$Selection $5<Q^2<10$~GeV$^2$; the row above is the inclusive $2<Q^2<100$~GeV$^2$ selection, which overlaps the others.\end{flushleft}
+\end{table}
+
+\subsection{Comparison with the gluon-GPD models}
+\label{sec:modelres}
+
+With the GK slope parameter, both skewness models fail on every table ($\chi^2/\mathrm{ndf}=5.6$--$16.3$): they predict a $|t|$-slope of about 7~GeV$^{-2}$, against the measured $\approx4$~GeV$^{-2}$ of Table~\ref{tab:slopes}. With $B=0.86$~GeV$^{-2}$, the DD model describes H1 Table~8 [$\hat K=0.214\pm0.017$, $\chi^2/\mathrm{ndf}=0.71$; Fig.~\ref{fig:results}(b)] and Table~10 ($0.54$), while ``ours'' passes only ZEUS Table~11 ($0.99$); 3 of the 8 model--table combinations pass.
+
+\subsection{Unexpected results}
+
+First, the fitted normalization is $\hat K=0.21$--$0.56$: the leading-order prediction is 2 to 5 times too large, and $\hat K$ rises with $Q^2$ (for DD from $0.214\pm0.017$ at $3.2$~GeV$^2$ to $0.369\pm0.042$ at $22.4$~GeV$^2$), which a constant factor cannot absorb. This is consistent with the large, scale-dependent next-to-leading-order corrections of Ref.~\cite{Ivanov:2004}. Second, the GK slope parameter, fitted to $\rho$ and $\phi$ production, is far too large for $J/\psi$. Third, on the AI side, Claude alone answered every one-step kinematic item correctly but failed all four multi-step ones: it ran out of its 400-token limit while doing arithmetic by hand, one reply having already reached $\xi=6.39782\times10^{-4}$, within $0.003\%$ of the gold value. Even if all four had passed, Claude alone would score $8/20$, still far below the AI pipeline ($p=4.5\times10^{-5}$).
+
+% ---------------------------------------------------------------------------
+\section{Discussion}
+\label{sec:discussion}
+
+\paragraph*{What the AI contributes.} Because the pipeline alone also scores 20/20, the agent's contribution is interpretation: mapping a question in words onto the right table, bin and kinematic inputs. The numbers themselves come from tested code. This division of labour is what makes the result checkable: every reported value can be traced to a logged tool call with a hash, and the measured slope can be compared with the experiment's own value (Table~\ref{tab:slopes}).
+
+\paragraph*{Why the baseline fails.} Twelve of the twenty items require the published tables, which no prompt or answer length can supply. The kinematic failures are of a different kind, an artifact of hand arithmetic under a token budget, and would largely disappear with a calculator tool or a larger budget; a peer reviewer pointed out this asymmetry, and it is now documented in the repository.
+
+\paragraph*{Limitations.} (i)~With zero failures in $n$ items the Clopper--Pearson lower bound is $(\alpha/2)^{1/n}$: $83.2\%$ for $n=20$ and $90.3\%$ for the full gold set of 36. Demonstrating $95\%$ needs at least 72 items, and the run-to-run spread of live answers is unmeasured. (ii)~The agent reproduces my code; it cannot check it. My own pipeline had a silent error of the kind Kapoor and Narayanan describe~\cite{Kapoor:2023}: for 33 $W$-binned points a missing $|t|$ centre was replaced by the bin midpoint without any log entry, until structured logging exposed it. (iii)~The physics fits use bin centres rather than bin averages, fix $W=100$~GeV for H1, and ignore correlations; the GPD model is leading order and its slope parameter was set, not fitted. (iv)~The same model family that is evaluated also helped write the pipeline; the gold values are independent, but a design that happens to suit Claude cannot be excluded.
+
+\paragraph*{Proposed fixes to the GPD model.} The physics test shows that my model needs repair, and the equations point to how. (a)~\emph{Slope.} Differentiating Eq.~(\ref{eq:ours}) gives the local slope of the forward function,
+\begin{equation}
+-\frac{\partial\ln H^g}{\partial|t|}=B+\alpha'\ln\frac1x\,\big[1+\gamma_E+\psi(1+z)\big],
+\label{eq:localslope}
+\end{equation}
+which grows with $|t|$ because $\psi(1+z)$ increases; the factor $R(z)$ therefore steepens $d\sigma/dt$ at large $|t|$, which is why ``ours'' falls below the last H1 point in Fig.~\ref{fig:results}(b). I propose to drop $R(z)$, or replace it by a completely monotone function of $|t|$, which also removes the small negative impact-parameter density that $R(z)$ produces at large distances. Without $R(z)$, and taking $x\approx\xi$, the cross-section slope is approximately $b\simeq2[B+\alpha'\ln(1/\xi)]$, so the measured slope fixes
+\begin{equation}
+B\simeq\frac b2-\alpha'\ln\frac1\xi=0.87\pm0.13~\mathrm{GeV}^{-2}
+\label{eq:Bfix}
+\end{equation}
+for $b=3.94\pm0.26$~GeV$^{-2}$ (Table~\ref{tab:slopes}), $\alpha'=0.15$~GeV$^{-2}$ and $\xi=6.4\times10^{-4}$; the H1 $Q^2$ range gives $0.87$--$1.00$~GeV$^{-2}$. This supports the trial value $B=0.86$ but is degenerate with $\alpha'$ (with $\alpha'=0$, $B\simeq1.97$), so $B$ and $\alpha'$ must be fitted together, using the $W$-dependence of H1 Table~12 and ZEUS Tables~13--16. (b)~\emph{Normalization.} The factor 2--5 and its rise with $Q^2$ call for the next-to-leading-order kernel~\cite{Ivanov:2004} and a study of the scale of $\alpha_s$, rather than a free constant. (c)~\emph{Comparison.} Predictions should be averaged over each bin, $T_i\to\Delta_i^{-1}\int_{\rm bin}T\,d|t|$, with the full covariance. (d)~\emph{Pipeline.} These fixes enter the AI pipeline as one new tool, \texttt{fit\_gpd\_params}, which minimizes $\chi^2(B,\alpha',K_j)$ over all tables for a chosen model; the 16 unscored gold items (fits and predictions) are then scored against fits made by my code alone, exactly as in Sec.~\ref{sec:results}, logged and replayable. The agent would then be tested on the GPD analysis itself, not only on data retrieval.
+
+\paragraph*{Audits.} A peer review and a reproducibility audit of the repository found unclear setup instructions, an asymmetric token limit and a run that overwrites committed results; the first two are fixed or documented, the third is planned. These findings support the course's premise that reproducibility is a property one tests, not one assumes.
+
+% ---------------------------------------------------------------------------
+\section{Conclusion}
+\label{sec:conclusion}
+
+A Claude agent restricted to tested tools returned all 20 pre-registered physics quantities within $1\%$ [$95\%$ interval $83$--$100\%$], against $4/20$ without tools, and its retrieved H1 spectra reproduce H1's published $|t|$-slope ($3.94\pm0.26$ against $3.8\pm0.4$~GeV$^{-2}$). The leading-order gluon-GPD model needs a smaller slope parameter and a factor 2--5 in normalization. The main lesson is that trust came from the tools and the record of every call, not from the model. The next steps are to remove the steepening factor $R(z)$ from my model and fit $B$ and $\alpha'$ jointly [Eq.~(\ref{eq:Bfix}) suggests $B\simeq0.9$~GeV$^{-2}$ for $\alpha'=0.15$~GeV$^{-2}$], with bin-averaged predictions, the full covariance and the next-to-leading-order kernel; to add this fit to the agent's tools and score all 36 gold items with repeated live runs; and then to predict $\eta_c$ production at the EIC. An open question remains: \emph{how can an AI agent be made to detect errors in the tools it relies on, rather than transmit them faithfully?}
+
+% ---------------------------------------------------------------------------
+\section*{AI Tools \& Ethics Statement}
+
+AI appears in this work in two roles. \emph{Object of study:} Claude Sonnet~5.5 (\texttt{claude-sonnet-5-5}, Anthropic API) answered the gold-set questions with and without tools. \emph{Assistant:} Claude Opus~5.5 (\texttt{claude-opus-5-5}, Claude app) helped draft most of the Python code (MCP server, pipeline, logging, agent and reproduction scripts), the documentation and this paper's text. I chose the research question and data, set the evaluation criteria and tolerance before the agent existed, ran and checked every step on my own computer, and made the physics interpretation. AI output was verified against independent gold values from HEPData and closed-form kinematics, by the AI-free pipeline baseline, by hash-based reproduction checks and by comparison with H1's published slopes. I did not review every line of code; errors in untested paths remain possible. No API key or private data was given to an AI tool. All code, data provenance and logs are public at \url{https://github.com/ZunairaArif44/ai-physics-arif} (tag \texttt{v1.0-final}).
+
+\begin{acknowledgments}
+I thank my peer reviewers for their audits of the repository, and the course instructor for the course framework. This work was supported by a University of Manitoba research stipend and, initially, by the Center for Nuclear Femtography.
+\end{acknowledgments}
+
+\begin{thebibliography}{99}
+\bibitem{Diehl:2003} M.~Diehl, Phys.\ Rept.\ \textbf{388}, 41 (2003), \href{https://arxiv.org/abs/hep-ph/0307382}{arXiv:hep-ph/0307382}.
+\bibitem{Ryskin:1997} M.~G.~Ryskin, R.~G.~Roberts, A.~D.~Martin and E.~M.~Levin, Z.\ Phys.\ C \textbf{76}, 231 (1997), \href{https://arxiv.org/abs/hep-ph/9511228}{arXiv:hep-ph/9511228}.
+\bibitem{Ivanov:2004} D.~Yu.~Ivanov, A.~Sch\"afer, L.~Szymanowski and G.~Krasnikov, Eur.\ Phys.\ J.\ C \textbf{34}, 297 (2004), \href{https://arxiv.org/abs/hep-ph/0401131}{arXiv:hep-ph/0401131}.
+\bibitem{H1:2006} A.~Aktas \emph{et al.} (H1 Collaboration), Eur.\ Phys.\ J.\ C \textbf{46}, 585 (2006), \href{https://arxiv.org/abs/hep-ex/0510016}{arXiv:hep-ex/0510016}; HEPData \href{https://www.hepdata.net/record/ins694372}{ins694372}.
+\bibitem{ZEUS:2004} S.~Chekanov \emph{et al.} (ZEUS Collaboration), Nucl.\ Phys.\ B \textbf{695}, 3 (2004), \href{https://arxiv.org/abs/hep-ex/0404008}{arXiv:hep-ex/0404008}; HEPData \href{https://www.hepdata.net/record/ins647777}{ins647777}.
+\bibitem{Hutson:2018} M.~Hutson, Science \textbf{359}, 725 (2018), \href{https://doi.org/10.1126/science.359.6377.725}{doi:10.1126/science.359.6377.725}.
+\bibitem{Kapoor:2023} S.~Kapoor and A.~Narayanan, Patterns \textbf{4}, 100804 (2023), \href{https://arxiv.org/abs/2207.07048}{arXiv:2207.07048}.
+\bibitem{ClopperPearson} C.~J.~Clopper and E.~S.~Pearson, Biometrika \textbf{26}, 404 (1934), \href{https://doi.org/10.1093/biomet/26.4.404}{doi:10.1093/biomet/26.4.404}.
+\bibitem{GK:2008} S.~V.~Goloskokov and P.~Kroll, Eur.\ Phys.\ J.\ C \textbf{53}, 367 (2008), \href{https://arxiv.org/abs/0708.3569}{arXiv:0708.3569}.
+\bibitem{Radyushkin:1997} A.~V.~Radyushkin, Phys.\ Rev.\ D \textbf{56}, 5524 (1997), \href{https://arxiv.org/abs/hep-ph/9704207}{arXiv:hep-ph/9704207}.
+\bibitem{Shuvaev:1999} A.~G.~Shuvaev, K.~J.~Golec-Biernat, A.~D.~Martin and M.~G.~Ryskin, Phys.\ Rev.\ D \textbf{60}, 014015 (1999), \href{https://arxiv.org/abs/hep-ph/9902410}{arXiv:hep-ph/9902410}.
+\end{thebibliography}
+
+\end{document}
