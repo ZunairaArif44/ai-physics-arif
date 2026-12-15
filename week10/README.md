@@ -19,10 +19,10 @@ cd ai-physics-arif/week10
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
-make reproduce                   # same as: make result   (or, without make: python run_result_arif.py)
+make reproduce                   # key result, |t|-slope fits and the paper figure (results/)
 ```
 
-Expected output: Claude alone passes 4 of 20 items and the AI pipeline 20 of 20 (`results/RESULT_arif.md`).
+Expected output: Claude alone passes 4 of 20 items and the AI pipeline 20 of 20 (`results/RESULT_arif.md`). The slope fits (`results/slopes_arif.csv`) give an H1 mean b = 3.94 ± 0.26 GeV⁻², and the paper figure is `results/results_fig1_arif.pdf`. `make reproduce` also works from the top folder of the repository.
 
 This needs **no API key and no network**: the data come from the committed SQLite cache, and the agent's answers from the committed `ai_pipeline_responses_arif.json`. It writes:
 
